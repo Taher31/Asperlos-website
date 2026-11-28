@@ -32,13 +32,12 @@ const { tone } = Astro.props;
     max-width: none;
   }
   .paper .tree {
-    --tree-height: clamp(18rem, 52svh, 33rem);
+    --tree-height: min(52svh, 33rem, calc(3 * var(--art-margin)));
     height: var(--tree-height);
     inset-block-end: -1.5rem;
-    inset-inline-end: max(1.75rem, calc((100% - var(--wrap)) / 4 + 1.75rem));
+    inset-inline-end: calc(var(--art-margin) / 2);
     margin-inline-end: calc(var(--tree-height) / -3);
     filter: grayscale(1) sepia(.35);
-    opacity: .29;
   }
   .navy { z-index: -1; }
   .navy .tree {
@@ -49,10 +48,9 @@ const { tone } = Astro.props;
   }
   @media (max-width: 640px) {
     .paper .tree {
-      --tree-height: clamp(11rem, 32svh, 17rem);
+      --tree-height: calc(4 * var(--art-margin));
       inset-block-end: 2.5rem;
-      inset-inline-end: 1.25rem;
-      opacity: .22;
+      inset-inline-end: calc(var(--art-margin) / 3);
     }
     .navy .tree { inset-inline-end: -2.5rem; opacity: .11; }
   }

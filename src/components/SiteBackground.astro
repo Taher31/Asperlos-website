@@ -21,24 +21,16 @@ import CypressWatermark from './CypressWatermark.astro';
   .motifs {
     position: absolute;
     inset: 0;
-    /* Keep the print visible in the margins and soften it as it enters the text column. */
-    --margin: max(0px, calc((100% - var(--wrap)) / 2));
-    --text-edge: calc(var(--margin) + var(--gutter));
-    mask-image: linear-gradient(to right,
-      black 0%, rgb(0 0 0 / .85) var(--margin), rgb(0 0 0 / .22) var(--text-edge), transparent calc(var(--text-edge) + 9rem),
-      transparent calc(100% - var(--text-edge) - 9rem), rgb(0 0 0 / .22) calc(100% - var(--text-edge)),
-      rgb(0 0 0 / .85) calc(100% - var(--margin)), black 100%);
+    --art-margin: max(var(--gutter), calc((100vw - var(--wrap)) / 2 + var(--gutter)));
   }
   .motifs::before {
     content: "";
     position: absolute;
-    inset-inline-start: clamp(-5.5rem, -4vw, -1rem);
+    inset-inline-start: 0;
     inset-block-start: 12%;
-    height: clamp(22rem, 69svh, 43rem);
+    width: min(17rem, var(--art-margin));
     aspect-ratio: 2 / 3;
     background: url('../assets/khataei-margin.webp') center / contain no-repeat;
-    opacity: .47;
-    mix-blend-mode: multiply;
   }
   :global([dir="rtl"]) .motifs::before { scale: -1 1; }
   @media (prefers-reduced-motion: no-preference) {
@@ -55,10 +47,9 @@ import CypressWatermark from './CypressWatermark.astro';
   }
   @media (max-width: 640px) {
     .motifs::before {
-      height: clamp(12rem, 33svh, 17rem);
-      inset-inline-start: -2.5rem;
+      width: calc(2 * var(--art-margin));
+      inset-inline-start: calc(-1 * var(--art-margin));
       inset-block-start: 18%;
-      opacity: .34;
     }
   }
   @media print, (forced-colors: active) {
