@@ -26,9 +26,9 @@ import CypressWatermark from './CypressWatermark.astro';
   .motifs::before {
     content: "";
     position: absolute;
-    inset-inline-start: 0;
-    inset-block-start: 12%;
-    width: min(17rem, var(--art-margin));
+    inset-inline-start: .25rem;
+    inset-block-start: var(--header-h);
+    width: clamp(5.5rem, var(--art-margin), 17rem);
     aspect-ratio: 2 / 3;
     background: url('../assets/khataei-margin.webp') center / contain no-repeat;
   }
@@ -47,9 +47,9 @@ import CypressWatermark from './CypressWatermark.astro';
   }
   @media (max-width: 640px) {
     .motifs::before {
-      width: calc(2 * var(--art-margin));
-      inset-inline-start: calc(-1 * var(--art-margin));
-      inset-block-start: 18%;
+      inset-inline-start: auto;
+      inset-inline-end: .25rem;
+      width: 4.75rem;
     }
   }
   @media print, (forced-colors: active) {
