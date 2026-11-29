@@ -16,6 +16,7 @@ ErrorDocument 404 /404.html
 
   # Retired catalogue origin pages, including files left from previous deployments.
   RewriteRule ^(?:fa/|ru/)?origins(?:/|$) - [G,L]
+  RewriteRule ^(?:fa/|ru/)?faq(?:/|$) - [G,L]
 
   # Only redirect explicit index.html requests, since DirectoryIndex loads it for clean URLs.
   RewriteCond %{THE_REQUEST} "[[:space:]]/[^?[:space:]]*index[.]html[?[:space:]]"
