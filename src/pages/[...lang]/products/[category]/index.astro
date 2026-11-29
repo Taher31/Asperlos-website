@@ -17,14 +17,12 @@ const { dict } = useTranslations(lang);
 const products = (await getProducts(lang)).filter((p) => p.data.category === category);
 const cat = dict.categories[category];
 const russianPulses = lang === 'fa' && category === 'pulses';
-const title = russianPulses ? 'خرید عمده حبوبات از روسیه' : cat.seoTitle;
-const intro = russianPulses ? 'برای تأمین عمده عدس سبز و قرمز، نخود و نخود فرنگی خشک روسیه، کالا را انتخاب کنید و مقدار و مقصد تحویل را در استعلام بنویسید.' : cat.intro;
 ---
-<BaseLayout lang={lang} title={title} description={intro}>
+<BaseLayout lang={lang} title={cat.seoTitle} description={cat.intro}>
   <PageHeader
     lang={lang}
-    title={title}
-    intro={intro}
+    title={cat.seoTitle}
+    intro={cat.intro}
     trail={[{ href: localizePath(lang, '/products/'), label: dict.products.title }]}
     seeds={products.map(slugOf)}
   />

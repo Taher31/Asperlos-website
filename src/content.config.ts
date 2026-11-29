@@ -16,7 +16,7 @@ const products = defineCollection({
     z.object({
       title: z.string(),
       category: z.enum(categories),
-      origin: z.enum(origins),
+      origin: z.enum(origins).optional(),
       order: z.number(),
       featured: z.boolean().default(false),
       summary: z.string(),

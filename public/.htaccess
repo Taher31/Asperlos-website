@@ -18,6 +18,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^(?:fa/|ru/)?origins(?:/|$) - [G,L]
   RewriteRule ^(?:fa/|ru/)?faq(?:/|$) - [G,L]
   RewriteRule ^(?:fa/|ru/)?how-we-work(?:/|$) - [G,L]
+  RewriteRule ^(?:fa/|ru/)?products/pulses/dried-peas(?:/|$) - [G,L]
 
   # Only redirect explicit index.html requests, since DirectoryIndex loads it for clean URLs.
   RewriteCond %{THE_REQUEST} "[[:space:]]/[^?[:space:]]*index[.]html[?[:space:]]"

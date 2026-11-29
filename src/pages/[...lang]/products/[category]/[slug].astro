@@ -41,7 +41,7 @@ const schema = [
     name: p.title,
     description: p.summary,
     category: dict.categories[p.category].name,
-    countryOfOrigin: { '@type': 'Country', name: dict.origins[p.origin] },
+    ...(p.origin && { countryOfOrigin: { '@type': 'Country', name: dict.origins[p.origin] } }),
     url: new URL(Astro.url.pathname, Astro.site).href,
     ...(p.specs?.length && {
       additionalProperty: p.specs.map((s) => ({ '@type': 'PropertyValue', name: s.label, value: s.value })),
@@ -69,7 +69,7 @@ const schema = [
         <dl class="facts">
           <div>
             <dt>{dict.products.origin}</dt>
-            <dd>{dict.origins[p.origin]}</dd>
+            <dd>{p.origin ? dict.origins[p.origin] : dict.products.confirmOnRequest}</dd>
           </div>
           <div>
             <dt>{dict.products.packaging}</dt>

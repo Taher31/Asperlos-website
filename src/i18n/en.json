@@ -68,8 +68,8 @@
   },
   "products": {
     "title": "Product catalogue",
-    "seoTitle": "Wholesale pulses and dried fruit catalogue",
-    "intro": "Browse Russian lentils, chickpeas and dried peas, and raisins from Uzbekistan. Request a wholesale quote or enquire about other goods.",
+    "seoTitle": "Wholesale pulses, grains and dried fruit catalogue",
+    "intro": "Browse Russian lentils and chickpeas, maize, and raisins from Uzbekistan. Request a wholesale quote or enquire about other goods.",
     "colProduct": "Product",
     "colPackaging": "Packaging",
     "colAvailability": "Availability",
@@ -87,10 +87,10 @@
   },
   "categories": {
     "pulses": {
-      "name": "Pulses",
-      "group": "Pulses",
-      "seoTitle": "Wholesale pulses from Russia",
-      "intro": "Enquire about green and red lentils, chickpeas and dried peas from Russia for wholesale, packing or food production."
+      "name": "Pulses and grains",
+      "group": "Pulses and grains",
+      "seoTitle": "Wholesale pulses and grains",
+      "intro": "Enquire about wholesale green lentils, red lentils and chickpeas from Russia, or request a quote for maize."
     },
     "dried-fruit": {
       "name": "Dried fruit",
@@ -227,7 +227,7 @@
         "text": "We arrange export shipments and coordinate the documents and transport for the agreed destination."
       }
     },
-    "productsIntro": "Explore pulses and dried fruit in the catalogue. You can also request a quote for other goods."
+    "productsIntro": "Explore pulses, grains and dried fruit in the catalogue. You can also request a quote for other goods."
   },
   "shipment": {
     "eyebrow": "Loading report",

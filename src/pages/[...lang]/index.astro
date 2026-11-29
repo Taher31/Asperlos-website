@@ -6,6 +6,7 @@ import IranMap from '../../components/IranMap.astro';
 import JournalPreview from '../../components/JournalPreview.astro';
 import LentilShipment from '../../components/LentilShipment.astro';
 import Seed from '../../components/Seed.astro';
+import { hasSeeds } from '../../lib/seeds';
 import Steps from '../../components/Steps.astro';
 import InquirySection from '../../components/InquirySection.astro';
 import { getProducts, groupByCategory, productPath, slugOf } from '../../lib/content';
@@ -79,26 +80,29 @@ const panelSeeds = [
         <p class="section-intro">{dict.home.productsIntro}</p>
       </div>
       <div class="panels">
-        {groups.map((group, gi) => (
-          <article class="panel" data-reveal style={`--d:${gi * 0.15}s`}>
-            <div class="art">
-              {panelSeeds.map((s, i) => (
-                <Seed
-                  product={group.category === 'dried-fruit' ? 'seeded-raisins' : slugOf(group.items[i % group.items.length])}
-                  variant={i}
-                  size={Math.round(s.w * 5.2)}
-                  style={`left:${s.x}%;top:${s.y}%;width:${s.w}%;--rot:${s.r}deg;--t:${6 + (i % 3)}s;--fd:${-i}s`}
-                />
-              ))}
-            </div>
-            <h3 class="display"><a href={localizePath(lang, `/products/${group.category}/`)}>{dict.categories[group.category].group}</a></h3>
-            <ul>
-              {group.items.map((p) => (
-                <li><a href={localizePath(lang, productPath(p))}>{p.data.title}</a></li>
-              ))}
-            </ul>
-          </article>
-        ))}
+        {groups.map((group, gi) => {
+          const artProducts = group.items.map(slugOf).filter(hasSeeds);
+          return (
+            <article class="panel" data-reveal style={`--d:${gi * 0.15}s`}>
+              <div class="art">
+                {artProducts.length > 0 && panelSeeds.map((s, i) => (
+                  <Seed
+                    product={group.category === 'dried-fruit' ? 'seeded-raisins' : artProducts[i % artProducts.length]}
+                    variant={i}
+                    size={Math.round(s.w * 5.2)}
+                    style={`left:${s.x}%;top:${s.y}%;width:${s.w}%;--rot:${s.r}deg;--t:${6 + (i % 3)}s;--fd:${-i}s`}
+                  />
+                ))}
+              </div>
+              <h3 class="display"><a href={localizePath(lang, `/products/${group.category}/`)}>{dict.categories[group.category].group}</a></h3>
+              <ul>
+                {group.items.map((p) => (
+                  <li><a href={localizePath(lang, productPath(p))}>{p.data.title}</a></li>
+                ))}
+              </ul>
+            </article>
+          );
+        })}
       </div>
       <p class="more"><a class="line-link" href={localizePath(lang, '/products/')}>{dict.cta.allProducts}</a></p>
     </div>
