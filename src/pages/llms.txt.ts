@@ -45,7 +45,6 @@ export const GET: APIRoute = async ({ site }) => {
     ...productLines,
     '',
     '## Pages',
-    `- [How we work](${abs('/how-we-work/')}): ${en.meta.howDescription}`,
     `- [About](${abs('/about/')}): ${en.meta.aboutDescription}`,
     `- [Contact](${abs('/contact/')}): ${en.meta.contactDescription}`,
     `- [Trade journal](${abs('/journal/')}): ${en.journal.intro}`,

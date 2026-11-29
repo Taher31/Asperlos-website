@@ -23,7 +23,7 @@ const related = tradeServiceSlugs.filter((slug) => slug !== service);
 const nextLink = {
   sourcing: { href: '/products/', label: dict.cta.allProducts },
   import: { href: '/#lentil-shipment', label: dict.shipment.title },
-  export: { href: '/how-we-work/', label: dict.nav.how },
+  export: { href: '/inquiry/', label: dict.cta.quote },
 }[service];
 ---
 <BaseLayout lang={lang} title={page.title} description={page.description}>
