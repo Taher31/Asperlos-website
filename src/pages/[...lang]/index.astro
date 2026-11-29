@@ -84,7 +84,7 @@ const panelSeeds = [
             <div class="art">
               {panelSeeds.map((s, i) => (
                 <Seed
-                  product={slugOf(group.items[i % group.items.length])}
+                  product={group.category === 'dried-fruit' ? 'seeded-raisins' : slugOf(group.items[i % group.items.length])}
                   variant={i}
                   size={Math.round(s.w * 5.2)}
                   style={`left:${s.x}%;top:${s.y}%;width:${s.w}%;--rot:${s.r}deg;--t:${6 + (i % 3)}s;--fd:${-i}s`}
