@@ -88,7 +88,6 @@ const { dict, t } = useTranslations(lang);
 
   /* Pages that already end with the inquiry form do not repeat the call to action. */
   :global(body:has(#inquiry)) .cta { display: none; }
-  :global(body:has(#inquiry)) .site-footer { border-top: 1px solid var(--rule); }
   .cols {
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr);
     gap: clamp(20px, 4vw, 56px); align-items: start;
