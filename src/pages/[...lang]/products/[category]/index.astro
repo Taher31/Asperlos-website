@@ -16,18 +16,27 @@ const { lang, category } = Astro.props as { lang: Lang; category: (typeof catego
 const { dict } = useTranslations(lang);
 const products = (await getProducts(lang)).filter((p) => p.data.category === category);
 const cat = dict.categories[category];
+const russianPulses = lang === 'fa' && category === 'pulses';
+const title = russianPulses ? 'خرید عمده حبوبات از روسیه' : cat.seoTitle;
+const intro = russianPulses ? 'برای تأمین عمده عدس سبز و قرمز، نخود و نخود فرنگی خشک روسیه، کالا را انتخاب کنید و مقدار و مقصد تحویل را در استعلام بنویسید.' : cat.intro;
 ---
-<BaseLayout lang={lang} title={cat.seoTitle} description={cat.intro}>
+<BaseLayout lang={lang} title={title} description={intro}>
   <PageHeader
     lang={lang}
-    title={cat.seoTitle}
-    intro={cat.intro}
+    title={title}
+    intro={intro}
     trail={[{ href: localizePath(lang, '/products/'), label: dict.products.title }]}
     seeds={products.map(slugOf)}
   />
   <section class="section alt">
     <div class="wrap">
       <ProductTable lang={lang} products={products} grouped={false} />
+      {russianPulses && (
+        <p class="actions" style="margin-block-start: 24px">
+          <a class="text-link" href="/fa/journal/bulk-russian-pulses-guide/">راهنمای استعلام خرید عمده حبوبات</a>
+          <a class="text-link" href="/fa/journal/russian-lentil-loading/">گزارش بارگیری محمولهٔ عدس</a>
+        </p>
+      )}
     </div>
   </section>
 </BaseLayout>
