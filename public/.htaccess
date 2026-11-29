@@ -14,6 +14,9 @@ ErrorDocument 404 /404.html
   RewriteCond %{HTTP:X-Forwarded-Proto} !=https
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Retired catalogue origin pages, including files left from previous deployments.
+  RewriteRule ^(?:fa/|ru/)?origins(?:/|$) - [G,L]
+
   # Only redirect explicit index.html requests, since DirectoryIndex loads it for clean URLs.
   RewriteCond %{THE_REQUEST} "[[:space:]]/[^?[:space:]]*index[.]html[?[:space:]]"
   RewriteCond %{REQUEST_FILENAME} -f

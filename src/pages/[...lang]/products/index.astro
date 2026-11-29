@@ -18,7 +18,6 @@ const products = await getProducts(lang);
     <div class="wrap">
       <nav class="cats" aria-label={dict.products.title}>
         {categories.map((c) => <a href={localizePath(lang, `/products/${c}/`)}>{dict.categories[c].name}</a>)}
-        <a href={localizePath(lang, '/origins/')}>{dict.nav.origins}</a>
       </nav>
       <ProductTable lang={lang} products={products} />
       <p class="request"><a class="btn btn-primary" href={localizePath(lang, '/inquiry/')}>{dict.cta.quote}</a></p>

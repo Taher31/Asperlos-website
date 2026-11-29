@@ -2,7 +2,7 @@
 // Lines that still contain a placeholder ([TBD: …]) are left out, so only confirmed facts are listed.
 import type { APIRoute } from 'astro';
 import { channelLink } from '../lib/contact';
-import { getOriginPages, getProducts, productPath, slugOf } from '../lib/content';
+import { getProducts, productPath } from '../lib/content';
 import { tradeServiceSlugs } from '../lib/trade-services';
 import en from '../i18n/en.json';
 
@@ -11,7 +11,6 @@ const TBD = /\[(?:TBD|تکمیل شود|уточняется)[^\]]*\]/;
 export const GET: APIRoute = async ({ site }) => {
   const abs = (p: string) => new URL(p, site).href;
   const products = await getProducts('en');
-  const origins = await getOriginPages('en');
 
   const facts = [
     `Founded: ${en.about.foundedValue}`,
@@ -25,7 +24,6 @@ export const GET: APIRoute = async ({ site }) => {
     const specs = (p.data.specs ?? []).map((s) => `${s.label}: ${s.value}`).join('; ');
     return `- [${p.data.title}](${abs(productPath(p))}): ${p.data.summary}${specs ? ` Specification: ${specs}.` : ''}`;
   });
-  const originLines = origins.map((o) => `- [${o.data.title}](${abs(`/origins/${slugOf(o)}/`)}): ${o.data.summary}`);
 
   const lines = [
     '# Asperlos',
@@ -45,9 +43,6 @@ export const GET: APIRoute = async ({ site }) => {
     '',
     '## Product catalogue examples',
     ...productLines,
-    '',
-    '## Sourcing markets for the catalogue',
-    ...originLines,
     '',
     '## Pages',
     `- [How we work](${abs('/how-we-work/')}): ${en.meta.howDescription}`,
