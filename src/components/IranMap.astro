@@ -5,7 +5,6 @@
 import { geoBounds, geoMercator, geoPath } from 'd3-geo';
 import { feature } from 'topojson-client';
 import type { Feature, FeatureCollection } from 'geojson';
-import world50 from 'world-atlas/countries-50m.json';
 import world110 from 'world-atlas/countries-110m.json';
 import { useTranslations, type Lang } from '../i18n';
 import { cityLocation } from '../lib/contact';
@@ -36,8 +35,10 @@ const inArea = (f: Feature) => {
   const lonHit = x0 <= x1 ? x1 >= area.west - 2 && x0 <= area.east + 2 : true;
   return lonHit && y1 >= area.south - 2 && y0 <= area.north + 2;
 };
-const neighbours = toFeatures(world110).filter((f) => String(f.id) !== IRAN && inArea(f)).map((f) => path(f)).filter(Boolean);
-const iran = path(toFeatures(world50).find((f) => String(f.id) === IRAN)!);
+// At this display scale the 110m geometry is sufficient and keeps the HTML small.
+const countries = toFeatures(world110);
+const neighbours = countries.filter((f) => String(f.id) !== IRAN && inArea(f)).map((f) => path(f)).filter(Boolean);
+const iran = path(countries.find((f) => String(f.id) === IRAN)!);
 
 const pt = (lon: number, lat: number) => projection([lon, lat])!.map((v) => Math.round(v * 10) / 10) as [number, number];
 const tehran = pt(cityLocation.longitude, cityLocation.latitude);
@@ -59,14 +60,15 @@ const seas = [
 <figure class="iran-map" data-reveal>
   <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${dict.home.mapIran} · ${dict.home.mapTehran}`}>
     <defs>
+      <path id="iran-outline" d={iran} />
       <pattern id="iran-dots" width="9" height="9" patternUnits="userSpaceOnUse">
         <circle cx="4.5" cy="4.5" r="0.9" />
       </pattern>
     </defs>
     <rect class="water" width={W} height={H} />
     {neighbours.map((d) => <path class="land" d={d} />)}
-    <path class="iran" d={iran} />
-    <path class="iran-dots" d={iran} fill="url(#iran-dots)" />
+    <use class="iran" href="#iran-outline" />
+    <use class="iran-dots" href="#iran-outline" fill="url(#iran-dots)" />
 
     {seas.map((s) => <text class="sea" x={s.at[0]} y={s.at[1]} text-anchor="middle">{s.label}</text>)}
 
