@@ -20,3 +20,5 @@ certificates: [phytosanitary, origin]
 ---
 
 This shipment of green lentils was harvested in 2026 in the Saratov region of Russia and packed in 25 kg polypropylene bags.
+
+For a new order, specify the calibre, quantity and delivery destination. See our [guide to buying Russian pulses in bulk](/journal/bulk-russian-pulses-guide/) and [lentil loading report](/journal/russian-lentil-loading/).

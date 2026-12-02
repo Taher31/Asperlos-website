@@ -3,6 +3,8 @@ import BaseLayout from '../../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../../components/PageHeader.astro';
 import ProductTable from '../../../../components/ProductTable.astro';
 import { getProducts, slugOf } from '../../../../lib/content';
+import { getEntry } from 'astro:content';
+import { journalPath } from '../../../../lib/journal';
 import { categories } from '../../../../content.config';
 import { langPaths, localizePath, useTranslations, type Lang } from '../../../../i18n';
 
@@ -16,7 +18,12 @@ const { lang, category } = Astro.props as { lang: Lang; category: (typeof catego
 const { dict } = useTranslations(lang);
 const products = (await getProducts(lang)).filter((p) => p.data.category === category);
 const cat = dict.categories[category];
-const russianPulses = lang === 'fa' && category === 'pulses';
+const journalPrefix = lang === 'fa' ? '' : `${lang}/`;
+const buyingResources = category === 'pulses'
+  ? await Promise.all(['bulk-russian-pulses-guide', 'russian-lentil-loading'].map(
+      (slug) => getEntry('journal', journalPrefix + slug),
+    ))
+  : [];
 ---
 <BaseLayout lang={lang} title={cat.seoTitle} description={cat.intro}>
   <PageHeader
@@ -29,10 +36,11 @@ const russianPulses = lang === 'fa' && category === 'pulses';
   <section class="section alt">
     <div class="wrap">
       <ProductTable lang={lang} products={products} grouped={false} />
-      {russianPulses && (
+      {buyingResources.some(Boolean) && (
         <p class="actions" style="margin-block-start: 24px">
-          <a class="text-link" href="/fa/journal/bulk-russian-pulses-guide/">راهنمای استعلام خرید عمده حبوبات</a>
-          <a class="text-link" href="/fa/journal/russian-lentil-loading/">گزارش بارگیری محمولهٔ عدس</a>
+          {buyingResources.map((entry) => entry && (
+            <a class="text-link" href={journalPath(entry.id)}>{entry.data.title}</a>
+          ))}
         </p>
       )}
     </div>
