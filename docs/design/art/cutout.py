@@ -6,7 +6,7 @@ Every image in <folder> named <product>-<n>.(png|jpg|jpeg|webp), e.g. red-lentil
 (or a small group) on a plain, evenly lit background. The background colour is read from the image border,
 removed by flood fill from the edges (so light areas inside the seed are kept), and soft shadows survive as
 semi-transparent pixels. Output: src/assets/seeds/<product>-<n>.png, which the site picks up automatically
-(src/lib/seeds.ts). Products: red-lentils, green-lentils, chickpeas, dried-peas, seedless-raisins, seeded-raisins.
+(src/lib/seeds.ts). Products: red-lentils, green-lentils, chickpeas, seedless-raisins, seeded-raisins.
 Requires numpy and Pillow.
 """
 from __future__ import annotations

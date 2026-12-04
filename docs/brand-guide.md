@@ -277,8 +277,6 @@
 | عدس قرمز | Red lentils | Чечевица красная | `red-lentils` | |
 | عدس سبز | Green lentils | Чечевица зеленая | `green-lentils` | |
 | نخود | Chickpeas | Нут | `chickpeas` | |
-| نخود فرنگی خشک | Dried peas | Горох | `dried-peas` | زرد یا سبز مشخص شود |
-| لپه | Split peas | Горох колотый | `split-peas` | |
 | لوبیا قرمز | Red kidney beans | Фасоль красная | `red-kidney-beans` | |
 | لوبیا چیتی | Pinto beans | Фасоль пинто | `pinto-beans` | |
 | ماش | Mung beans | Маш | `mung-beans` | |
