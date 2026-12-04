@@ -15,6 +15,7 @@ export default defineConfig({
     processor: satteri({ hastPlugins: [journalFigures] }),
   },
   build: {
+    inlineStylesheets: 'always',
     format: 'directory',
   },
   integrations: [

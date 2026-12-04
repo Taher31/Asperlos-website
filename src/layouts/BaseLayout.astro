@@ -1,23 +1,15 @@
 ---
-// Self-hosted fonts (ADR-0001): only the subsets each language needs; browsers fetch a file only when its glyphs are used.
-import '@fontsource/ibm-plex-sans/latin-400.css';
-import '@fontsource/ibm-plex-sans/latin-500.css';
-import '@fontsource/ibm-plex-sans/latin-600.css';
-import '@fontsource/ibm-plex-sans/cyrillic-400.css';
-import '@fontsource/ibm-plex-sans/cyrillic-500.css';
-import '@fontsource/ibm-plex-sans/cyrillic-600.css';
-import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
-import '@fontsource/ibm-plex-sans-arabic/arabic-500.css';
-import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
-// Display serif for headings (brand guide v0.3): Cormorant Garamond for Latin and Cyrillic, Markazi Text for Persian.
-import '@fontsource/cormorant-garamond/latin-500.css';
-import '@fontsource/cormorant-garamond/latin-600.css';
-import '@fontsource/cormorant-garamond/latin-500-italic.css';
-import '@fontsource/cormorant-garamond/cyrillic-500.css';
-import '@fontsource/cormorant-garamond/cyrillic-600.css';
-import '@fontsource/cormorant-garamond/cyrillic-500-italic.css';
-import '@fontsource/markazi-text/arabic-500.css';
-import '@fontsource/markazi-text/arabic-600.css';
+import wordmark from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url';
+import arabic400 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
+import arabic600 from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url';
+import latin400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import latin600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2?url';
+import cyrillic400 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-400-normal.woff2?url';
+import cyrillic600 from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-600-normal.woff2?url';
+import persianHeading from '@fontsource/markazi-text/files/markazi-text-arabic-600-normal.woff2?url';
+import englishHeading from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-normal.woff2?url';
+import russianHeading from '@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-500-normal.woff2?url';
+import russianBold from '@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-600-normal.woff2?url';
 import '../styles/global.css';
 
 import Header from '../components/Header.astro';
@@ -49,6 +41,30 @@ const {
   image, localizedLanguages = languages, languageFallback,
 } = Astro.props;
 const { dict } = useTranslations(lang);
+// The Latin wordmark is shared. Other scripts use system fonts outside their own locale.
+function fontFace(family: string, url: string, weight: number, cyrillic = false) {
+  const range = cyrillic ? 'unicode-range:U+0400-052F,U+2116;' : '';
+  return `@font-face{font-family:"${family}";font-weight:${weight};font-display:swap;src:url("${url}") format("woff2");${range}}`;
+}
+
+const [regular, bold] = {
+  fa: [arabic400, arabic600],
+  en: [latin400, latin600],
+  ru: [cyrillic400, cyrillic600],
+}[lang];
+const bodyFont = lang === 'fa' ? 'IBM Plex Sans Arabic' : 'IBM Plex Sans';
+const displayFont = 'Cormorant Garamond';
+const headings = {
+  fa: fontFace('Markazi Text', persianHeading, 600),
+  en: fontFace(displayFont, englishHeading, 500),
+  ru: fontFace(displayFont, russianHeading, 500, true) + fontFace(displayFont, russianBold, 600, true),
+};
+const fonts = [
+  fontFace(displayFont, wordmark, 600),
+  fontFace(bodyFont, regular, 400, lang === 'ru'),
+  fontFace(bodyFont, bold, 600, lang === 'ru'),
+  headings[lang],
+].join('');
 const path = unlocalizePath(Astro.url.pathname);
 const site = Astro.site!;
 const abs = (p: string) => new URL(p, site).href;
@@ -89,6 +105,7 @@ const structuredData = [organization, ...(path === '/' && lang === defaultLang ?
 <html lang={lang} dir={langMeta[lang].dir}>
 <head>
   <meta charset="utf-8">
+  <style is:inline set:html={fonts}></style>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{pageTitle}</title>
   <meta name="description" content={description}>
