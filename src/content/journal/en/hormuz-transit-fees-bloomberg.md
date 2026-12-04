@@ -4,6 +4,9 @@ summary: In spring 2026, Bloomberg reported that some commercial ships were
   asked to pay to transit the strait and that some had paid.
 category: analysis
 date: 2026-11-16
+image: hormuz-cargo-ship.webp
+mediaAlt: Cargo ship in a waterway between dry coastlines
+illustrativeImage: true
 sources:
   - label: اصل گزارش بلومبرگ دربارهٔ دریافت هزینه از برخی کشتی‌ها، ۲۴ مارس ۲۰۲۶
     url: https://www.bloomberg.com/news/articles/2026-03-24/iran-charges-some-ships-hormuz-transit-fees-for-safe-passage

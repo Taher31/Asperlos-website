@@ -64,7 +64,12 @@ const schema = [
   <section class="section alt">
     <div class="wrap layout">
       <div class="main">
-        {p.image && <Image src={p.image} alt={p.imageAlt ?? p.title} widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 60vw" class="photo" />}
+        {p.image && (
+          <figure class="photo">
+            <Image src={p.image} alt={p.imageAlt ?? p.title} widths={[480, 800, 1200]} sizes="(max-width: 960px) 100vw, 60vw" />
+            {p.illustrativeImage && <figcaption>{dict.hero.imageCaption}</figcaption>}
+          </figure>
+        )}
 
         <dl class="facts">
           <div>
@@ -143,7 +148,9 @@ const schema = [
 
 <style>
   .layout { display: grid; grid-template-columns: 1fr 300px; gap: clamp(32px, 6vw, 80px); align-items: start; }
-  .photo { border-radius: 4px; margin-bottom: 32px; }
+  .photo { margin: 0 0 32px; }
+  .photo img { border-radius: 4px; }
+  .photo figcaption { margin-block-start: 8px; color: var(--muted); font-size: var(--fs-sm); }
   .facts { margin: 0; display: grid; border-top: 1px solid var(--rule); }
   .facts div { display: grid; grid-template-columns: 220px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
   dt { color: var(--muted); }

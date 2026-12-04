@@ -3,6 +3,9 @@ title: "گزارش بلومبرگ دربارهٔ هزینهٔ عبور برخی 
 summary: "بلومبرگ در بهار ۲۰۲۶ از درخواست هزینه برای عبور شماری از کشتی‌های تجاری و پرداخت آن در برخی موارد گزارش داد."
 category: analysis
 date: 2026-11-16
+image: hormuz-cargo-ship.webp
+mediaAlt: کشتی باری در آبراهی میان دو ساحل خشک
+illustrativeImage: true
 sources:
   - label: "اصل گزارش بلومبرگ دربارهٔ دریافت هزینه از برخی کشتی‌ها، ۲۴ مارس ۲۰۲۶"
     url: "https://www.bloomberg.com/news/articles/2026-03-24/iran-charges-some-ships-hormuz-transit-fees-for-safe-passage"

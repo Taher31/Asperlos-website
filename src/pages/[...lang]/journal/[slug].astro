@@ -30,7 +30,7 @@ const { entry, localizedLanguages } = Astro.props as { entry: CollectionEntry<'j
 const lang = journalLang(entry.id);
 const { dict } = useTranslations(lang);
 const { Content } = await render(entry);
-const { title, summary, date, sources, linkedinUrl, linkedinEmbedUrl, image, video, mediaAlt } = entry.data;
+const { title, summary, date, sources, linkedinUrl, linkedinEmbedUrl, image, video, mediaAlt, illustrativeImage } = entry.data;
 const coverAlreadyInBody = image && journalBodyImageNames(entry.body ?? '').has(image);
 const cover = image ? { src: '/journal-media/' + image, alt: mediaAlt } : undefined;
 const site = Astro.site!;
@@ -73,8 +73,14 @@ const breadcrumbs = breadcrumbSchema(site, [
       <h1>{title}</h1>
       <p class="intro">{summary}</p>
     </header>
+    {cover && !coverAlreadyInBody && illustrativeImage && (
+      <figure class="article-cover">
+        <img src={cover.src} alt={cover.alt ?? ''} loading="lazy" decoding="async" />
+        <figcaption>{dict.hero.imageCaption}</figcaption>
+      </figure>
+    )}
     <div class="prose copy"><Content /></div>
-    {cover && !coverAlreadyInBody && <img class="article-media" src={cover.src} alt={cover.alt ?? ''} loading="lazy" decoding="async" />}
+    {cover && !coverAlreadyInBody && !illustrativeImage && <img class="article-media" src={cover.src} alt={cover.alt ?? ''} loading="lazy" decoding="async" />}
     {video && <video class="article-media" src={'/journal-media/' + video} controls playsinline preload="metadata" aria-label={title}></video>}
     {sources.length > 0 && (
       <section class="sources" aria-labelledby="journal-sources">
@@ -102,6 +108,9 @@ const breadcrumbs = breadcrumbSchema(site, [
   .intro { font-size: var(--fs-lead); color: var(--muted); margin: 0; }
   .intro, .copy :global(p) { text-align: justify; text-align-last: start; overflow-wrap: anywhere; }
   .article-media { display: block; width: min(100%, 800px); height: auto; max-height: 580px; object-fit: contain; margin: 24px auto 0; border-radius: 4px; background: var(--sand); }
+  .article-cover { width: min(100%, 800px); margin: 0 auto 24px; }
+  .article-cover img { width: 100%; border-radius: 4px; }
+  .article-cover figcaption { margin-block-start: 8px; color: var(--muted); font-size: var(--fs-sm); }
   .copy { max-width: none; font-size: clamp(1rem, .95rem + .25vw, 1.125rem); line-height: 1.9; overflow-x: auto; }
   .copy :global(h2) { font-size: var(--fs-h3); line-height: var(--lh-tight); margin: 24px 0 8px; }
   .copy :global(table) { border-collapse: collapse; width: 100%; margin-block: 18px; }

@@ -4,6 +4,9 @@ summary: Весной 2026 года Bloomberg сообщил, что с ряда
   запрашивали плату за проход через пролив. В некоторых случаях ее внесли.
 category: analysis
 date: 2026-11-16
+image: hormuz-cargo-ship.webp
+mediaAlt: Грузовое судно в проливе между засушливыми берегами
+illustrativeImage: true
 sources:
   - label: اصل گزارش بلومبرگ دربارهٔ دریافت هزینه از برخی کشتی‌ها، ۲۴ مارس ۲۰۲۶
     url: https://www.bloomberg.com/news/articles/2026-03-24/iran-charges-some-ships-hormuz-transit-fees-for-safe-passage

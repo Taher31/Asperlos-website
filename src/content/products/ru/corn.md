@@ -3,6 +3,9 @@ title: "Кукуруза"
 category: pulses
 order: 4
 featured: true
+image: ../../../assets/maize-kernels.webp
+imageAlt: Желтые зерна кукурузы крупным планом
+illustrativeImage: true
 seoTitle: "Кукуруза оптом"
 summary: "Запросите оптовое предложение на кукурузу. Укажите назначение, объем и пункт доставки."
 ---

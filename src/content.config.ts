@@ -29,6 +29,7 @@ const products = defineCollection({
       certificates: z.array(z.enum(certificates)).default([]),
       image: image().optional(),
       imageAlt: z.string().optional(),
+      illustrativeImage: z.boolean().optional(),
     }),
 });
 
@@ -60,6 +61,7 @@ const journal = defineCollection({
     image: z.string().regex(/^[a-z0-9][a-z0-9-]*\.(?:jpe?g|png|webp)$/).optional(),
     video: z.string().regex(/^[a-z0-9][a-z0-9-]*\.(?:mp4|webm)$/).optional(),
     mediaAlt: z.string().optional(),
+    illustrativeImage: z.boolean().optional(),
   }),
 });
 
