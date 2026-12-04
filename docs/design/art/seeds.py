@@ -160,5 +160,5 @@ if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     for i, (name, recipe) in enumerate(RECIPES.items(), start=1):
         for n in range(1, VARIANTS + 1):
-            render(recipe, seed=1000 * (i + 1) + n).save(OUT / f"{name}-{n}.png", optimize=True)
-            print(f"{name}-{n}.png")
+            render(recipe, seed=1000 * (i + 1) + n).save(OUT / f"{name}-{n}.webp", quality=90, method=6)
+            print(f"{name}-{n}.webp")

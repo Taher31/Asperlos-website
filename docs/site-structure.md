@@ -141,7 +141,7 @@ asperlos-website/
 │   └── site-structure.md
 ├── public/                  فایل‌هایی که بدون تغییر در خروجی کپی می‌شوند
 │   ├── api/inquiry.php      پردازش فرم استعلام (PHP روی cPanel)
-│   ├── favicon-*.png, apple-touch-icon.png, og-image.png
+│   ├── favicon-*.png, apple-touch-icon.png, asperlos-social-preview.webp
 │   └── .htaccess            HTTPS، فشرده‌سازی، کش، هدرهای امنیتی، صفحه 404
 ├── server/                  فایل‌های راه‌اندازی هاست (آپلود نمی‌شوند)
 │   ├── schema.sql           جدول inquiries
@@ -149,7 +149,7 @@ asperlos-website/
 ├── scripts/
 │   └── check-placeholders.mjs   جلوی انتشار «[تکمیل شود]» را می‌گیرد
 ├── src/
-│   ├── assets/              logo-mark.png و logo-mark-white.png (لوگوی رنگی و سفید)، seeds/ (تصویر دانه‌ها؛ docs/design/art)
+│   ├── assets/              asperlos-logo-mark.webp و asperlos-logo-mark-white.webp (لوگوی رنگی و سفید)، seeds/ (تصویر دانه‌ها؛ docs/design/art)
 │   ├── content/
 │   │   ├── products/{en,fa,ru}/
 │   │   └── origins/{en,fa,ru}/

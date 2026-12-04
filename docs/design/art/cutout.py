@@ -90,9 +90,9 @@ if __name__ == "__main__":
         m = NAME.match(f.name)
         if not m:
             continue
-        name = f"{m.group(1).lower()}-{int(m.group(2))}.png"
+        name = f"{m.group(1).lower()}-{int(m.group(2))}.webp"
         try:
-            cut(f).save(OUT / name, optimize=True)
+            cut(f).save(OUT / name, quality=90, method=6)
             print(f"{f.name} -> src/assets/seeds/{name}")
             done += 1
         except Exception as e:  # keep going; report the file

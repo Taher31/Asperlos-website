@@ -20,6 +20,10 @@ ErrorDocument 404 /404.html
   RewriteRule ^(?:fa/|ru/)?how-we-work(?:/|$) - [G,L]
   RewriteRule ^(?:fa/|ru/)?products/pulses/(?:dried-peas|red-lentils)(?:/|$) - [G,L]
 
+  # Preserve public links to images renamed for the website.
+  RewriteRule ^journal-media/af50e9cc5df3832e8d40e7f5f10bd00e\.(?:jpg|webp)$ /journal-media/marco-polo-merchants-arriving-at-hormuz.webp [R=301,L]
+  RewriteRule ^og-image\.png$ /asperlos-social-preview.webp [R=301,L]
+
   # Only redirect explicit index.html requests, since DirectoryIndex loads it for clean URLs.
   RewriteCond %{THE_REQUEST} "[[:space:]]/[^?[:space:]]*index[.]html[?[:space:]]"
   RewriteCond %{REQUEST_FILENAME} -f

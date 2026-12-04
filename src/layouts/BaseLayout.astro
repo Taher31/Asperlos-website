@@ -106,8 +106,8 @@ const structuredData = [organization, ...(path === '/' && lang === defaultLang ?
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
-  <meta property="og:image" content={abs(image?.src ?? '/og-image.png')}>
-  {image?.alt && <meta property="og:image:alt" content={image.alt}>}
+  <meta property="og:image" content={abs(image?.src ?? '/asperlos-social-preview.webp')}>
+  <meta property="og:image:alt" content={image?.alt || dict.meta.brandImageAlt}>
   <meta property="og:locale" content={langMeta[lang].ogLocale}>
   {localizedLanguages.filter((l) => l !== lang).map((l) => <meta property="og:locale:alternate" content={langMeta[l].ogLocale}>)}
 

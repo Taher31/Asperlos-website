@@ -49,7 +49,7 @@ const files = import.meta.glob<ImageMetadata>('../assets/green-lentils/*.webp', 
 });
 const photoOrder = ['bulk', 'macro', 'scoop', 'bowl', 'sample', 'sack'] as const;
 const [cover, ...gallery] = photoOrder.flatMap((id) => {
-  const image = files[`../assets/green-lentils/${id}.webp`];
+  const image = files[`../assets/green-lentils/green-lentils-${id}.webp`];
   return image ? [{ image, alt: copy[id] }] : [];
 });
 ---

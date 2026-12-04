@@ -1,6 +1,6 @@
 ---
-import { Picture } from 'astro:assets';
-import logistics from '../assets/trade-logistics.webp';
+import { Image } from 'astro:assets';
+import logistics from '../assets/freight-container-terminal.webp';
 import { localizePath, useTranslations, type Lang } from '../i18n';
 
 interface Props {
@@ -25,14 +25,13 @@ const { dict } = useTranslations(lang);
     </div>
 
     <figure class="visual">
-      <Picture
+      <Image
         src={logistics}
         alt={dict.hero.imageAlt}
         width={1024}
         widths={[480, 760, 1024]}
         sizes="(max-width: 880px) 90vw, (max-width: 1260px) 45vw, 580px"
-        formats={['avif']}
-        fallbackFormat="webp"
+        format="webp"
         quality={42}
         loading="eager"
         fetchpriority="high"
