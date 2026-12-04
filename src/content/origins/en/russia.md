@@ -1,7 +1,7 @@
 ---
 title: "Russia"
 seoTitle: "Pulses from Russia for the Iranian market"
-summary: "Enquire about Russian pulses for the Iranian market, including green and red lentils and chickpeas. Explore products and request a quote."
+summary: "Enquire about Russian pulses for the Iranian market, including green lentils and chickpeas. Explore products and request a quote."
 regions: "Saratov region (green lentils)"
 ---
 

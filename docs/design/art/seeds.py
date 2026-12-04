@@ -141,8 +141,6 @@ lens = lambda d: np.clip(1 - d**2, 0, 1) ** 0.75
 flat = lambda d: np.clip(1 - d**5, 0, 1) ** 0.45
 
 RECIPES = {
-    "red-lentils": dict(radius=0.2, axes=(1.0, 0.94), tilt=(0.72, 1.0), wobble=0.035, profile=flat, height=0.2,
-                        colors=("#E8844A", "#D46A33"), mottle=5, shine=14, gloss=0.06, rim=0.14, grain=0.0015),
     "green-lentils": dict(radius=0.24, axes=(1.0, 0.95), tilt=(0.7, 1.0), wobble=0.025, profile=lens, height=0.3,
                           colors=("#A39A5C", "#7C7543"), mottle=8, shine=22, gloss=0.06, rim=0.16, grain=0.004,
                           speckle=dict(cells=170, threshold=0.5, strength=0.18)),
@@ -160,7 +158,7 @@ VARIANTS = 4
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for i, (name, recipe) in enumerate(RECIPES.items()):
+    for i, (name, recipe) in enumerate(RECIPES.items(), start=1):
         for n in range(1, VARIANTS + 1):
             render(recipe, seed=1000 * (i + 1) + n).save(OUT / f"{name}-{n}.png", optimize=True)
             print(f"{name}-{n}.png")

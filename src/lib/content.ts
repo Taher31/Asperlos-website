@@ -5,7 +5,7 @@ import { categories } from '../content.config';
 export type Product = CollectionEntry<'products'>;
 export type OriginPage = CollectionEntry<'origins'>;
 
-/** Entry ids look like "fa/red-lentils"; the slug is shared by all three languages. */
+/** Entry ids look like "fa/green-lentils"; the slug is shared by all three languages. */
 export const slugOf = (entry: { id: string }) => entry.id.split('/').slice(1).join('/');
 const langOf = (entry: { id: string }) => entry.id.split('/')[0] as Lang;
 

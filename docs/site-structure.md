@@ -10,14 +10,13 @@
 | فارسی | `/fa/` | RTL | IBM Plex Sans Arabic |
 | روسی | `/ru/` | LTR | IBM Plex Sans |
 
-مسیرهای زیر برای انگلیسی‌اند. نسخه فارسی و روسی همین مسیرها را با پیشوند زبان دارند (مثلاً `/fa/products/pulses/red-lentils/`).
+مسیرهای زیر برای انگلیسی‌اند. نسخه فارسی و روسی همین مسیرها را با پیشوند زبان دارند (مثلاً `/fa/products/pulses/green-lentils/`).
 آدرس‌ها (slug) در هر سه زبان انگلیسی می‌مانند تا کوتاه و قابل اشتراک باشند.
 
 ```
 /                                   خانه
 ├── /products/                      کاتالوگ نمونه کالاهای قابل استعلام
 │   ├── /products/pulses/            دسته: حبوبات
-│   │   ├── /products/pulses/red-lentils/       عدس قرمز (روسیه)
 │   │   ├── /products/pulses/chickpeas/         نخود
 │   │   └── ...
 │   └── /products/dried-fruit/      دسته: خشکبار
@@ -59,7 +58,7 @@
 
 | بخش | نمونه |
 |---|---|
-| نام و تصاویر | عدس قرمز روسی، ۳ تا ۵ عکس |
+| نام و تصاویر | عدس سبز روسی، ۳ تا ۵ عکس |
 | کشور مبدأ | روسیه، منطقه … |
 | گرید و سایز | درجه ۱، سایز ۴ تا ۵ میلی‌متر |
 | مشخصات فنی | رطوبت، ناخالصی، دانه شکسته (جدول) |
@@ -97,9 +96,9 @@
 
 ## ۳. مدل داده
 
-### محصول: `src/content/products/{en,fa,ru}/red-lentils.md`
+### محصول: `src/content/products/{en,fa,ru}/green-lentils.md`
 ```yaml
-title: Russian Red Lentils
+title: Russian green lentils
 category: pulses           # pulses | dried-fruit | ... (slugها طبق واژه‌نامه brand-guide)
 origin: russia
 featured: true
@@ -111,11 +110,11 @@ packaging: [25 kg PP bag, 50 kg PP bag, Big bag (FIBC)]
 moq: 25 t
 availability: in-stock     # in-stock | seasonal | on-request
 certificates: [phytosanitary, origin]
-specSheet: ./red-lentils.pdf
+specSheet: ./green-lentils.pdf
 ---
 Free-form product description (Markdown)...
 ```
-- نام فایل (`red-lentils`) کلید مشترک بین سه زبان است.
+- نام فایل (`green-lentils`) کلید مشترک بین سه زبان است.
 - اگر ترجمه یک محصول در یکی از زبان‌ها نباشد، build با خطا متوقف می‌شود.
 
 ### اطلاعات تماس: `src/data/contact.json`
