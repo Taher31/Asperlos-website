@@ -8,11 +8,11 @@ image: hormuz-cargo-ship.webp
 mediaAlt: Cargo ship in a waterway between dry coastlines
 illustrativeImage: true
 sources:
-  - label: اصل گزارش بلومبرگ دربارهٔ دریافت هزینه از برخی کشتی‌ها، ۲۴ مارس ۲۰۲۶
+  - label: Bloomberg’s original report on transit fees for some ships, 24 March 2026
     url: https://www.bloomberg.com/news/articles/2026-03-24/iran-charges-some-ships-hormuz-transit-fees-for-safe-passage
-  - label: گزارش پیگیری بلومبرگ دربارهٔ شیوهٔ پرداخت، ۱ آوریل ۲۰۲۶
+  - label: Bloomberg’s follow-up on payment methods, 1 April 2026
     url: https://www.bloomberg.com/news/articles/2026-04-01/strait-of-hormuz-ships-paying-iran-yuan-and-crypto-tolls-for-safe-passage
-  - label: بازنشر گزارش نخست بلومبرگ در ریگ‌زون
+  - label: Rigzone’s republication of the original Bloomberg report
     url: https://www.rigzone.com/news/wire/iran_charges_some_ships_hormuz_transit_fees-24-mar-2026-183284-article/
 ---
 

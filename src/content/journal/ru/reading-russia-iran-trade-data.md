@@ -5,11 +5,11 @@ summary: Прежде чем сравнивать импорт из России
 category: education
 date: 2026-11-16
 sources:
-  - label: داده‌های تجارت کالایی سازمان ملل متحد
+  - label: Данные ООН о торговле товарами
     url: https://comtradeplus.un.org/TradeFlow/Reporter
-  - label: بازه‌ها و کشورهایی که دادهٔ آن‌ها در کام‌ترید منتشر شده است
+  - label: Периоды и страны, по которым опубликованы данные UN Comtrade
     url: https://comtradeplus.un.org/en/data-availability
-  - label: سالنامهٔ آماری سازمان ملل متحد، یادداشت‌های روش‌شناسی تجارت کالا
+  - label: Статистический ежегодник ООН, методологические пояснения по торговле товарами
     url: https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/syb66.pdf
 ---
 

@@ -5,11 +5,11 @@ summary: Before comparing imports from Russia and exports to Russia, identify
 category: education
 date: 2026-11-16
 sources:
-  - label: داده‌های تجارت کالایی سازمان ملل متحد
+  - label: United Nations merchandise trade data
     url: https://comtradeplus.un.org/TradeFlow/Reporter
-  - label: بازه‌ها و کشورهایی که دادهٔ آن‌ها در کام‌ترید منتشر شده است
+  - label: Reporting periods and countries covered by UN Comtrade
     url: https://comtradeplus.un.org/en/data-availability
-  - label: سالنامهٔ آماری سازمان ملل متحد، یادداشت‌های روش‌شناسی تجارت کالا
+  - label: United Nations Statistical Yearbook, methodological notes on merchandise trade
     url: https://unstats.un.org/UNSDWebsite/Publications/StatisticalYearbook/syb66.pdf
 ---
 

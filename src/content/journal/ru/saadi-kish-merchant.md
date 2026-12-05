@@ -5,11 +5,11 @@ summary: За один вечер купец из «Гулистана» усп�
 category: history
 date: 2026-11-16
 sources:
-  - label: سعدی، گلستان، باب سوم در فضیلت قناعت، حکایت ۲۱
+  - label: Саади, «Гулистан», глава третья «О довольстве малым», рассказ 21
     url: https://ganjoor.net/saadi/golestan/gbab3/sh21
-  - label: دانشنامهٔ ایرانیکا، مدخل کیش
+  - label: Encyclopaedia Iranica, статья об острове Киш
     url: https://www.iranicaonline.org/articles/kish/
-  - label: commons.wikimedia.org
+  - label: Wikimedia Commons, миниатюра из рукописи
     url: https://commons.wikimedia.org/wiki/File:Marco_Polo_with_elephants_and_camels_arriving_at_Hormuz_on_the_Gulf_of_Persia_from_India.jpeg?utm_source=chatgpt.com
 pinned: true
 image: marco-polo-merchants-arriving-at-hormuz.webp

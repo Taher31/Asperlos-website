@@ -8,11 +8,11 @@ image: hormuz-cargo-ship.webp
 mediaAlt: Грузовое судно в проливе между засушливыми берегами
 illustrativeImage: true
 sources:
-  - label: اصل گزارش بلومبرگ دربارهٔ دریافت هزینه از برخی کشتی‌ها، ۲۴ مارس ۲۰۲۶
+  - label: Первый материал Bloomberg о плате за проход отдельных судов, 24 марта 2026 года
     url: https://www.bloomberg.com/news/articles/2026-03-24/iran-charges-some-ships-hormuz-transit-fees-for-safe-passage
-  - label: گزارش پیگیری بلومبرگ دربارهٔ شیوهٔ پرداخت، ۱ آوریل ۲۰۲۶
+  - label: Материал Bloomberg о способах оплаты, 1 апреля 2026 года
     url: https://www.bloomberg.com/news/articles/2026-04-01/strait-of-hormuz-ships-paying-iran-yuan-and-crypto-tolls-for-safe-passage
-  - label: بازنشر گزارش نخست بلومبرگ در ریگ‌زون
+  - label: Перепечатка первого материала Bloomberg на Rigzone
     url: https://www.rigzone.com/news/wire/iran_charges_some_ships_hormuz_transit_fees-24-mar-2026-183284-article/
 ---
 
