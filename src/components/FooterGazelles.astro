@@ -1,0 +1,62 @@
+---
+import type { Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const [pause, play] = {
+  fa: ['توقف حرکت غزال‌ها', 'ادامهٔ حرکت غزال‌ها'],
+  en: ['Pause gazelles', 'Resume gazelles'],
+  ru: ['Остановить движение газелей', 'Продолжить движение газелей'],
+}[Astro.props.lang];
+---
+
+<div class="gazelle-track" id="gazelles">
+  <div class="run" aria-hidden="true">
+    <canvas width="240" height="180"></canvas>
+    <canvas width="240" height="180"></canvas>
+  </div>
+  <button class="gazelle-toggle" hidden type="button" aria-label={pause} title={pause} data-pause={pause} data-play={play}>
+    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+      <path class="pause" d="M2 1h3v10H2zm5 0h3v10H7z" />
+      <path class="play" d="M2 1v10l9-5z" />
+    </svg>
+  </button>
+</div>
+<noscript><style is:inline>.gazelle-track { display: none }</style></noscript>
+
+<script>
+  const track = document.querySelector<HTMLElement>('.gazelle-track');
+  if (track) {
+    new IntersectionObserver(async ([entry], observer) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      const { startGazelles } = await import('../scripts/footer-gazelles');
+      startGazelles(track);
+    }, { rootMargin: '400px' }).observe(track);
+  }
+</script>
+
+<style>
+  .gazelle-track {
+    --height: clamp(90px, 10vw, 144px);
+    position: relative;
+    height: var(--height);
+    margin-top: -24px;
+    pointer-events: none;
+    scroll-margin-top: 20vh;
+  }
+  /* The inquiry form ends on navy. Leave the full height of cream above the footer. */
+  :global(body:has(#inquiry)) .gazelle-track { margin-top: 0; }
+  .run { height: 100%; position: relative; overflow: hidden; }
+  canvas { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; }
+  canvas + canvas { height: 80%; }
+  .gazelle-toggle {
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    z-index: 1; width: 40px; height: 26px; padding: 0; border: 0;
+    background: transparent; color: #e3be77; cursor: pointer; pointer-events: auto;
+    --focus: var(--gold);
+  }
+  .gazelle-toggle:hover { color: white; }
+  .gazelle-toggle:not([data-paused]) .play, .gazelle-toggle[data-paused] .pause { display: none; }
+  @media (prefers-reduced-motion: reduce) { .gazelle-toggle { display: none; } }
+  @media print, (forced-colors: active) { .gazelle-track { display: none; } }
+</style>

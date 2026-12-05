@@ -4,6 +4,7 @@ import CypressArtwork from './CypressArtwork.astro';
 import logoWhite from '../assets/asperlos-logo-mark-white.webp';
 import { formatYear, languages, langMeta, localizePath, useTranslations, type Lang } from '../i18n';
 import ContactChannels from './ContactChannels.astro';
+import FooterGazelles from './FooterGazelles.astro';
 
 interface Props {
   lang: Lang;
@@ -11,6 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const { dict, t } = useTranslations(lang);
 ---
+<FooterGazelles lang={lang} />
 <footer class="site-footer dark">
   <div class="wrap">
     <a class="cta" href={localizePath(lang, '/inquiry/')}>
