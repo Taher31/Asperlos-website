@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import Shamsa from './Shamsa.astro';
 import logistics from '../assets/freight-container-terminal.webp';
 import { localizePath, useTranslations, type Lang } from '../i18n';
 
@@ -25,6 +26,7 @@ const { dict } = useTranslations(lang);
     </div>
 
     <figure class="visual">
+      <Shamsa />
       <Image
         src={logistics}
         alt={dict.hero.imageAlt}
@@ -50,7 +52,7 @@ const { dict } = useTranslations(lang);
   :global(:root:lang(fa)) .hero-title .accent { font-style: normal; }
   .lead { font-size: var(--fs-lead); color: var(--muted); max-width: 48ch; margin: 0 0 32px; }
   .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 28px; }
-  .visual { position: relative; margin: 0; padding-block-start: 12px; border-block-start: 1px solid var(--gold); }
+  .visual { position: relative; margin: 0; }
   .visual img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; background: var(--sand); }
   .visual figcaption { color: var(--muted); font-size: 0.75rem; margin-block-start: 8px; }
   @media (max-width: 880px) {

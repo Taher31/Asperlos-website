@@ -3,7 +3,7 @@ import CypressWatermark from './CypressWatermark.astro';
 ---
 
 <div class="sheet" data-site-background aria-hidden="true">
-  <div class="motifs">
+  <div class:list={['motifs', { journal: Astro.url.pathname.includes('/journal/') }]}>
     <CypressWatermark tone="paper" />
   </div>
 </div>
@@ -33,6 +33,17 @@ import CypressWatermark from './CypressWatermark.astro';
     background: url('../assets/khataei-margin.webp') center / contain no-repeat;
   }
   :global([dir="rtl"]) .motifs::before { scale: -1 1; }
+  .motifs.journal::before {
+    width: min(calc(var(--art-margin) - .5rem), 13rem, 23svh);
+    aspect-ratio: 400 / 1279;
+    background-image: url('../assets/persian-art/khataei-bird-margin.webp');
+    mix-blend-mode: multiply;
+    opacity: .85;
+  }
+  @media (max-width: 1280px) {
+    .motifs::before { opacity: .25; }
+    .motifs.journal::before { display: none; background-image: none; }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .motifs::before {
       transform-origin: 50% 95%;

@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import ornament from '../assets/persian-art/persian-shamsa.webp';
+---
+<div class="shamsa" aria-hidden="true">
+  <Image src={ornament} alt="" width={440} densities={[1, 2]} format="webp" loading="lazy" fetchpriority="low" />
+</div>
+
+<style>
+  .shamsa { display: flex; align-items: center; gap: 12px; margin: 0 auto 18px; }
+  .shamsa::before, .shamsa::after { content: ""; height: 1px; flex: 1; background: var(--gold); }
+  img { width: min(80%, 390px); height: auto; mix-blend-mode: multiply; }
+</style>

@@ -2,7 +2,8 @@
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHeader from '../../../components/PageHeader.astro';
 import ProductTable from '../../../components/ProductTable.astro';
-import { getProducts, slugOf } from '../../../lib/content';
+import { getProducts } from '../../../lib/content';
+import PersianMiniature from '../../../components/PersianMiniature.astro';
 import { categories } from '../../../content.config';
 import { langPaths, localizePath, useTranslations, type Lang } from '../../../i18n';
 
@@ -13,7 +14,9 @@ const { dict } = useTranslations(lang);
 const products = await getProducts(lang);
 ---
 <BaseLayout lang={lang} title={dict.products.seoTitle} description={dict.products.intro}>
-  <PageHeader lang={lang} title={dict.products.seoTitle} intro={dict.products.intro} seeds={products.slice(0, 3).map(slugOf)} />
+  <PageHeader lang={lang} title={dict.products.seoTitle} intro={dict.products.intro}>
+    <PersianMiniature slot="art" work="catalogue" lang={lang} />
+  </PageHeader>
   <section class="section alt">
     <div class="wrap">
       <nav class="cats" aria-label={dict.products.title}>

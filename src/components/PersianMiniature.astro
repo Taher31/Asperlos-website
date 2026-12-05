@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import nightingale from '../assets/persian-art/rose-and-nightingale.webp';
+import gazelles from '../assets/persian-art/gazelles-and-pomegranates.webp';
+import simorgh from '../assets/persian-art/simorgh.webp';
+import harvest from '../assets/persian-art/grapevine-and-grain.webp';
+import boteh from '../assets/persian-art/persian-boteh.webp';
+import type { Lang } from '../i18n';
+
+const works = {
+  sourcing: {
+    image: nightingale,
+    fa: 'گل‌ومرغ، بلبل بر شاخهٔ گل',
+    en: 'Gol-o-morgh, a nightingale on a flowering branch',
+    ru: 'Голь-о-морг, соловей на цветущей ветке',
+  },
+  import: {
+    image: gazelles,
+    fa: 'دو آهو در میان شاخه‌های انار',
+    en: 'Two gazelles among pomegranate branches',
+    ru: 'Две газели среди ветвей граната',
+  },
+  export: {
+    image: simorgh,
+    fa: 'پرواز سیمرغ میان ابر و گل‌های ختایی',
+    en: 'Simorgh in flight among clouds and Khataei blossoms',
+    ru: 'Полет Симурга среди облаков и цветов хатаи',
+  },
+  catalogue: {
+    image: harvest,
+    fa: 'پیچک تاک و خوشه‌های گندم',
+    en: 'Grapevine tendrils and ears of wheat',
+    ru: 'Виноградная лоза и колосья пшеницы',
+  },
+  contact: {
+    image: boteh,
+    fa: 'بته‌جقه‌های درهم‌تنیده',
+    en: 'Intertwined Persian boteh motifs',
+    ru: 'Переплетенные персидские узоры бута',
+  },
+};
+interface Props {
+  lang: Lang;
+  work: keyof typeof works;
+}
+const { lang, work } = Astro.props;
+const art = works[work];
+const name = art[lang];
+const labels = {
+  fa: { view: 'بزرگ‌نمایی نگاره', close: 'بستن' },
+  en: { view: 'Enlarge artwork', close: 'Close' },
+  ru: { view: 'Увеличить изображение', close: 'Закрыть' },
+}[lang];
+---
+<div class="miniature" data-miniature>
+  <a href={art.image.src} title={labels.view} aria-label={`${labels.view} – ${name}`}>
+    <Image src={art.image} alt={name} width={480} widths={[320, 480, 560, 720]}
+      sizes="auto, (max-width: 760px) min(80vw, 320px), (max-width: 1240px) 29vw, 360px"
+      format="webp" loading="lazy" decoding="async" />
+    <span class="expand" aria-hidden="true">⤢</span>
+  </a>
+  <dialog aria-label={name}>
+    <form method="dialog"><button aria-label={labels.close}>×</button></form>
+    <figure>
+      <template><img src={art.image.src} width={art.image.width} height={art.image.height} alt={name} /></template>
+      <figcaption class="display">{name}</figcaption>
+    </figure>
+  </dialog>
+</div>
+
+<script>
+  for (const miniature of document.querySelectorAll('[data-miniature]')) {
+    const link = miniature.querySelector('a')!;
+    const dialog = miniature.querySelector('dialog')!;
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const template = dialog.querySelector('template');
+      if (template) template.replaceWith(template.content);
+      dialog.showModal();
+    });
+    dialog.addEventListener('click', (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+  }
+</script>
+
+<style>
+  .miniature { width: 100%; min-width: 0; }
+  a {
+    display: grid;
+    place-items: center;
+    position: relative;
+    aspect-ratio: 3 / 2;
+    padding: 12px 20px;
+    cursor: zoom-in;
+    background: var(--card);
+    border: 1px solid var(--rule);
+    outline: 1px solid var(--rule);
+    outline-offset: -6px;
+  }
+  a:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+  img { mix-blend-mode: multiply; object-fit: contain; }
+  a img { width: 100%; height: 100%; min-height: 0; }
+  .expand {
+    position: absolute;
+    inset-inline-end: 9px;
+    bottom: 8px;
+    font: 20px/1 system-ui;
+    color: var(--gold-ink);
+  }
+  a:hover { border-color: var(--gold); }
+  dialog {
+    width: min(94vw, 1080px);
+    max-width: 94vw;
+    max-height: 94dvh;
+    padding: 0;
+    border: 1px solid var(--gold);
+    background: var(--card);
+    color: var(--navy);
+  }
+  dialog::backdrop { background: rgb(5 26 61 / 82%); }
+  :global(html:has([data-miniature] dialog[open])) { overflow: hidden; }
+  form { display: flex; justify-content: end; padding: 8px; }
+  button { width: 44px; height: 44px; font: 30px/1 system-ui; cursor: pointer; color: inherit; border: 0; background: transparent; }
+  figure { margin: 0; padding: 0 clamp(16px, 5vw, 64px) 24px; text-align: center; }
+  figure img { width: 100%; max-height: max(120px, calc(94dvh - 180px)); }
+  figcaption { margin-top: 20px; font-size: clamp(1.25rem, 2.2vw, 1.8rem); }
+  @media (max-width: 760px) { .miniature { max-width: 360px; margin-inline: auto; } }
+</style>
