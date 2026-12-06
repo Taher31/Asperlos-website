@@ -76,7 +76,7 @@ export function startGazelles(track: HTMLElement) {
 
   new ResizeObserver(([entry]) => {
     const {width, height} = entry.contentRect;
-    unit = height / 180;
+    unit = height ? layers[0].canvas.getBoundingClientRect().height / 180 : 0;
     if (unit && width) {
       if (!scene || Math.abs(scene.width - width/unit) > 1) {
         previous = undefined;
@@ -111,7 +111,7 @@ export function startGazelles(track: HTMLElement) {
 
   track.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || reduced.matches || !visible || !unit) return;
-    const x = event.offsetX / unit, y = event.offsetY / unit - 180;
+    const x = event.offsetX / unit, y = (event.offsetY - track.clientHeight) / unit;
     const time = event.timeStamp;
     let sudden = false;
     if (previous) {
