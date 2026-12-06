@@ -101,18 +101,34 @@ const faces = Object.entries(fonts).map(([family, src]) =>
     const music = scene.querySelector<HTMLButtonElement>('.music')!;
     const audio = scene.querySelector('audio')!;
     const label = music.querySelector('.label')!;
+    let slowStart = false;
+    let timer: number;
     function syncMusic() {
-      const playing = !audio.paused && !audio.ended && !audio.error;
+      const retry = audio.error || slowStart;
+      const playing = !audio.paused && !audio.ended && !retry;
       music.toggleAttribute('data-playing', playing);
-      label.textContent = music.dataset[audio.error ? 'retry' : playing ? 'pause' : 'play']!;
+      label.textContent = music.dataset[retry ? 'retry' : playing ? 'pause' : 'play']!;
     }
     function play() {
-      if (!audio.src || audio.error) audio.src = audio.dataset.source!;
+      if (!audio.src || audio.error || slowStart) audio.src = audio.dataset.source!;
+      slowStart = false;
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (!audio.paused && audio.readyState < audio.HAVE_FUTURE_DATA) {
+          slowStart = true;
+          syncMusic();
+        }
+      }, 8000);
       audio.play().catch(syncMusic);
     }
+    audio.addEventListener('playing', () => {
+      window.clearTimeout(timer);
+      slowStart = false;
+      syncMusic();
+    });
     for (const event of ['play', 'pause', 'ended', 'error']) audio.addEventListener(event, syncMusic);
     music.addEventListener('click', () => {
-      if (audio.paused || audio.error || audio.ended) play();
+      if (audio.paused || audio.error || audio.ended || slowStart) play();
       else audio.pause();
     });
     opener.addEventListener('click', () => {
