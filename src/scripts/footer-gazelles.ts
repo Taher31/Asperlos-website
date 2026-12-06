@@ -1,66 +1,83 @@
-import { drawGazelle, stride } from './gazelle-art';
+import { drawGazelle } from './gazelle-art';
+import { drawFlower } from './khataei-flower';
+import { Meadow } from './gazelle-motion';
 
 export function startGazelles(track: HTMLElement) {
-  const actors = Array.from(track.querySelectorAll('canvas'), canvas => ({
-    canvas, context: canvas.getContext('2d')!, scale: 1,
+  const layers = Array.from(track.querySelectorAll('canvas'), canvas => ({
+    canvas, context: canvas.getContext('2d')!,
   }));
-  if (actors.some(a => !a.context)) return;
-  const button = track.querySelector<HTMLButtonElement>('button')!;
+  if (layers.some(layer => !layer.context)) return;
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const gap = 224;
-  let direction = document.dir === 'rtl' ? -1 : 1;
-  let distance = -30, width = 0, frame = 0, last = 0;
-  let visible = false, paused = false;
+  const direction = document.dir === 'rtl' ? -1 : 1;
+  let scene: Meadow;
+  let unit = 0, frame = 0, last = 0;
+  let visible = false;
+  let previous: { x: number; y: number; time: number } | undefined;
 
   function paint() {
-    const unit = actors[0].scale;
-    const lead = reduced.matches ? width / 2 + gap * unit / 2 : distance * unit;
-    actors.forEach(({canvas, context, scale}, i) => {
-      const offset = lead - i * gap * unit;
-      const x = direction === 1 ? offset : width - offset;
-      canvas.style.transform = `translateX(${x - 120 * scale}px) scaleX(${direction})`;
-      // The smaller gazelle takes more frequent strides to keep up.
-      const phase = reduced.matches ? .3 + i * .34 : (1 + distance * unit / (stride * scale) + i * .37) % 1;
-      drawGazelle(context, phase, i === 1);
+    scene.pair.forEach((actor, i) => {
+      const {canvas, context} = layers[i];
+      const still = reduced.matches;
+      const x = still ? scene.width / 2 + direction * (i ? -112 : 112) : actor.x;
+      const facing = still ? direction : actor.facing;
+      canvas.style.transform = `translateX(${unit * (x - 120 * actor.size)}px) scaleX(${facing})`;
+      if (x < -110 || x > scene.width + 110) return;
+      drawGazelle(context, still ? .3 + i * .34 : actor.phase, i === 1, still ? undefined : actor.pose);
     });
+    const {canvas, context} = layers[2];
+    const {x, bloom, bend} = scene.flower;
+    if (reduced.matches || !bloom) {
+      if (!canvas.hidden) {
+        canvas.hidden = true;
+        drawFlower(context, 0, 0);
+      }
+      return;
+    }
+    canvas.hidden = false;
+    canvas.style.transform = `translateX(${unit * (x - 60 * scene.fawn.size)}px)`;
+    drawFlower(context, bloom, bend);
   }
 
   function tick(now: number) {
-    if (!last || now-last >= 1000/60 - 1) {
-      const dt = last ? Math.min(60, now-last) : 0;
+    if (!last || now - last >= 1000/60 - 1) {
+      scene.update(last ? Math.min(.06, (now - last) / 1000) : 0);
       last = now;
-      distance += stride * dt / 880;
-      // Turn around only after both animals have completely left the scene.
-      if (distance > width / actors[0].scale + gap + 120) {
-        direction *= -1;
-        distance = -120;
-      }
       paint();
     }
     frame = requestAnimationFrame(tick);
   }
 
+  function resetPointer() {
+    previous = undefined;
+    scene?.leave();
+  }
+
   function sync() {
     cancelAnimationFrame(frame);
     last = 0;
-    if (!visible || document.hidden || !width) return;
+    if (!visible || document.hidden || !unit || reduced.matches) resetPointer();
+    if (!visible || document.hidden || !unit) return;
     paint();
-    if (!paused && !reduced.matches) frame = requestAnimationFrame(tick);
+    if (!reduced.matches) frame = requestAnimationFrame(tick);
   }
 
-  new ResizeObserver(() => {
-    width = track.clientWidth;
-    if (width) {
-      for (const actor of actors) {
-        const { canvas, context } = actor;
-        actor.scale = canvas.getBoundingClientRect().height / 180;
-        const pixels = Math.ceil(60 * actor.scale * Math.min(devicePixelRatio, 2));
+  new ResizeObserver(([entry]) => {
+    const {width, height} = entry.contentRect;
+    unit = height / 180;
+    if (unit && width) {
+      if (!scene || Math.abs(scene.width - width/unit) > 1) {
+        previous = undefined;
+        scene = new Meadow(width / unit, direction);
+      }
+      layers.forEach(({canvas, context}, i) => {
+        const base = i === 2 ? 30 : 60;
+        const scale = unit * (i === 0 ? 1 : scene.fawn.size);
+        const pixels = Math.ceil(base * scale * Math.min(devicePixelRatio, 2));
         canvas.width = pixels * 4;
         canvas.height = pixels * 3;
-        context.setTransform(pixels/60, 0, 0, pixels/60, canvas.width/2, canvas.height);
+        context.setTransform(pixels/base, 0, 0, pixels/base, canvas.width/2, canvas.height);
         context.lineJoin = context.lineCap = 'round';
-      }
-      if (distance > width / actors[0].scale + gap) distance = 0;
+      });
     }
     sync();
   }).observe(track);
@@ -71,12 +88,28 @@ export function startGazelles(track: HTMLElement) {
   }, { rootMargin: '-68px 0px -64px' }).observe(track);
   reduced.addEventListener('change', sync);
   document.addEventListener('visibilitychange', sync);
-  button.hidden = false;
-  button.addEventListener('click', () => {
-    paused = !paused;
-    button.toggleAttribute('data-paused', paused);
-    button.title = (paused ? button.dataset.play : button.dataset.pause)!;
-    button.setAttribute('aria-label', button.title);
-    sync();
+  window.addEventListener('blur', resetPointer);
+
+  track.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || reduced.matches || !visible || !unit) return;
+    const x = event.offsetX / unit, y = event.offsetY / unit - 180;
+    const time = event.timeStamp;
+    let sudden = false;
+    if (previous) {
+      const dt = Math.min(80, Math.max(8, time - previous.time));
+      const fawn = scene.fawn;
+      const distance = Math.hypot(x - fawn.x, y + 60);
+      const was = Math.hypot(previous.x - fawn.x, previous.y + 60);
+      sudden = distance < 90 && (was - distance) * unit / dt > .55;
+    }
+    scene.point(x, y, sudden);
+    previous = { x, y, time };
+  });
+  track.addEventListener('pointerleave', event => {
+    if (event.pointerType === 'mouse') resetPointer();
+  });
+  // Native clicks include taps, but exclude touch gestures used to scroll.
+  track.addEventListener('click', event => {
+    if (visible && unit && !reduced.matches) scene.click(event.offsetX / unit);
   });
 }

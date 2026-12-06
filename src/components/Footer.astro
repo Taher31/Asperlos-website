@@ -12,7 +12,7 @@ interface Props {
 const { lang } = Astro.props;
 const { dict, t } = useTranslations(lang);
 ---
-<FooterGazelles lang={lang} />
+<FooterGazelles />
 <footer class="site-footer dark">
   <div class="wrap">
     <a class="cta" href={localizePath(lang, '/inquiry/')}>
