@@ -14,7 +14,8 @@ const { dict, t } = useTranslations(lang);
 ---
 <FooterGazelles />
 <footer class="site-footer dark">
-  <div class="wrap">
+  <slot name="inquiry" />
+  <div class="wrap details">
     <a class="cta" href={localizePath(lang, '/inquiry/')}>
       <span class="display">{dict.cta.quote}</span>
       <span class="arrow" aria-hidden="true"></span>
@@ -65,7 +66,8 @@ const { dict, t } = useTranslations(lang);
 </script>
 
 <style>
-  .site-footer { padding-block: clamp(24px, 3vw, 40px) 24px; font-size: var(--fs-sm); color: var(--on-dark-muted); --value: var(--on-dark-muted); }
+  .site-footer :global(#inquiry) { background: transparent; }
+  .details { padding-block: clamp(24px, 3vw, 40px) 24px; font-size: var(--fs-sm); color: var(--on-dark-muted); --value: var(--on-dark-muted); }
   .footer-art { width: min(100%, 9rem); margin-block-start: 8px; }
   .cta {
     display: flex; align-items: center; justify-content: space-between; gap: 24px;
@@ -111,7 +113,7 @@ const { dict, t } = useTranslations(lang);
     .channels { grid-column: 1 / -1; justify-self: start; }
   }
   @media (max-width: 640px) {
-    .site-footer { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+    .details { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
     .brand { gap: 8px; }
     .brand img { height: 42px; }
     .brand span { font-size: 1.3rem; }

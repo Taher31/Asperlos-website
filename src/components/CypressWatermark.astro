@@ -37,7 +37,7 @@ const { tone } = Astro.props;
     height: var(--tree-height);
   }
   @media (min-width: 1440px) {
-    :global(body:not(:has(#inquiry))) .paper { --tree-height: clamp(180px, 14vw, 260px); }
+    :global(body:not(:has(main #inquiry))) .paper { --tree-height: clamp(180px, 14vw, 260px); }
   }
   .paper .tree {
     height: var(--tree-height);

@@ -41,7 +41,7 @@ import CypressWatermark from './CypressWatermark.astro';
     scroll-margin-top: 20vh;
   }
   /* The inquiry form ends on navy. Leave the full height of cream above the footer. */
-  :global(body:has(#inquiry)) .gazelle-track { margin-top: 0; }
+  :global(body:has(main #inquiry)) .gazelle-track { margin-top: 0; }
   @media (max-width: 640px) {
     .gazelle-track { --height: clamp(124px, 36vw, 154px); }
     .gazelle-track .run { position: absolute; inset: auto 0 0; height: 90px; }

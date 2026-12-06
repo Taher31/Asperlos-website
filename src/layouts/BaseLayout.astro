@@ -142,13 +142,15 @@ const structuredData = [organization, ...(path === '/' && lang === defaultLang ?
   </script>
 </head>
 <body>
-  <SiteBackground />
   {localizedLanguages.length === languages.length && <LangSuggestBar lang={lang} path={path} />}
   <Header lang={lang} path={path} localizedLanguages={localizedLanguages} languageFallback={languageFallback} />
   <main id="main">
+    <SiteBackground home={path === '/'} />
     <slot />
   </main>
-  <Footer lang={lang} />
+  <Footer lang={lang}>
+    <slot name="inquiry" slot="inquiry" />
+  </Footer>
   <QuickBar lang={lang} />
 
   <script>

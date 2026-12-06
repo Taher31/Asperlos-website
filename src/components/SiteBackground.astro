@@ -1,4 +1,7 @@
-<div class="sheet" data-site-background aria-hidden="true">
+---
+interface Props { home: boolean }
+---
+<div class:list={['sheet', { home: Astro.props.home }]} data-site-background aria-hidden="true">
   <div class:list={['motifs', { journal: Astro.url.pathname.includes('/journal/') }]}>
   </div>
 </div>
@@ -10,6 +13,11 @@
     z-index: -1;
     overflow: hidden;
     pointer-events: none;
+  }
+  .sheet::before {
+    content: "";
+    position: fixed;
+    inset: 0;
     background-color: var(--paper);
     background-image: radial-gradient(ellipse 77% 115% at 50% 34%, var(--card) 20%, var(--paper) 74%, var(--sand) 100%);
   }
@@ -28,6 +36,26 @@
     background: url('../assets/khataei-margin.webp') center / contain no-repeat;
   }
   :global([dir="rtl"]) .motifs::before { scale: -1 1; }
+  /* Let both margins scroll away before the cypress and gazelles reach them. */
+  :global(main:has(> .sheet.home)) { position: relative; }
+  .sheet.home { position: absolute; overflow: clip; }
+  .home .motifs { position: sticky; inset: auto; top: var(--header-h); height: calc(100svh - var(--header-h)); }
+  .home .motifs::before { inset-block-start: 0; }
+  @media (min-width: 1281px) {
+    .home .motifs { mix-blend-mode: multiply; }
+    .home .motifs::after {
+      content: "";
+      position: absolute;
+      inset-block-start: 3svh;
+      --bird-width: min(calc(var(--art-margin) * .56), 9rem, 16svh);
+      inset-inline-end: calc((var(--art-margin) - var(--bird-width)) / 2);
+      width: var(--bird-width);
+      aspect-ratio: 400 / 1279;
+      background: url('../assets/persian-art/khataei-bird-margin.webp') center / contain no-repeat;
+      opacity: .9;
+    }
+    :global([dir="rtl"]) .home .motifs::after { scale: -1 1; }
+  }
   .motifs.journal::before {
     width: min(calc(var(--art-margin) - .5rem), 13rem, 23svh);
     aspect-ratio: 400 / 1279;
