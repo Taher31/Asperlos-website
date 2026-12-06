@@ -31,11 +31,19 @@ const { tone } = Astro.props;
     height: 100%;
     max-width: none;
   }
-  .paper .tree {
-    --tree-height: min(52svh, 33rem, calc(3 * var(--art-margin)));
+  .paper {
+    --tree-height: var(--height);
+    top: auto;
     height: var(--tree-height);
-    inset-block-end: -1.5rem;
-    inset-inline-end: calc(var(--art-margin) / 2);
+  }
+  @media (min-width: 1440px) {
+    :global(body:not(:has(#inquiry))) .paper { --tree-height: clamp(180px, 14vw, 260px); }
+  }
+  .paper .tree {
+    height: var(--tree-height);
+    /* Trim the transparent pixels below the trunk at the footer edge. */
+    inset-block-end: -3%;
+    inset-inline-end: max(2rem, calc((100% - var(--wrap)) / 4 + var(--gutter) / 2));
     margin-inline-end: calc(var(--tree-height) / -3);
     filter: grayscale(1) sepia(.35);
   }
@@ -47,11 +55,7 @@ const { tone } = Astro.props;
     opacity: .14;
   }
   @media (max-width: 640px) {
-    .paper .tree {
-      --tree-height: calc(4 * var(--art-margin));
-      inset-block-end: 2.5rem;
-      inset-inline-end: calc(var(--art-margin) / 3);
-    }
+    .paper { --tree-height: 56px; }
     .navy .tree { inset-inline-end: -2.5rem; opacity: .11; }
   }
 </style>

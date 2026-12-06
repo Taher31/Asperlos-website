@@ -91,7 +91,8 @@ h1, h2, .h2, .display { font-family: var(--display); font-weight: 500; letter-sp
 /* Sections */
 .section { padding-block: clamp(64px, 9vw, 128px); position: relative; }
 .dark { background: var(--navy-deep); color: #fff; --focus: var(--gold); --rule: rgba(255, 255, 255, 0.16); }
-.section.dark, .site-footer { background-color: var(--dark-surface); }
+.section.dark { background-color: var(--dark-surface); }
+.site-footer { background-color: #142748; }
 .dark h1, .dark h2, .dark h3 { color: #fff; }
 .section-intro { color: var(--muted); margin: 0 0 40px; max-width: var(--measure); }
 .dark .section-intro { color: var(--on-dark-muted); }
