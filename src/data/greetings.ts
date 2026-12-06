@@ -7,25 +7,29 @@ import sun from '../assets/persian-art/persian-shamsa.webp';
 
 interface Letter {
   previewTitle: string;
+  previewDescription?: string;
   title: string;
   salutation: string;
   paragraphs: string[];
   closing: string;
-  signature: string;
+  signature?: string;
 }
 
 export interface Greeting {
   slug: string;
+  theme: string;
   music: string;
   preview: string;
   colors: { paper: string; navy: string; accent: string; gold: string };
   art: { upper: ImageMetadata; lower: ImageMetadata; seal: ImageMetadata; sun: ImageMetadata };
-  letters: Record<Lang, Letter>;
+  letters: Partial<Record<Lang, Letter>>;
+  unbranded?: boolean;
 }
 
 // Each entry generates a separate, shareable page per language.
-export const greetings: Greeting[] = [{
+const yalda: Greeting = {
   slug: 'yalda',
+  theme: 'yalda',
   music: '/audio/yalda-bikalam.mp3',
   preview: '/greetings/yalda-envelope.jpg',
   colors: { paper: '#f6f0e3', navy: '#08275a', accent: '#961e36', gold: '#b18a40' },
@@ -63,6 +67,26 @@ export const greetings: Greeting[] = [{
       ],
       closing: 'С теплом и благодарностью,',
       signature: 'Команда «Асперлос»',
+    },
+  },
+};
+
+export const greetings: Greeting[] = [yalda, {
+  ...yalda,
+  slug: 'special',
+  preview: '/greetings/special-envelope.jpg',
+  unbranded: true,
+  letters: {
+    fa: {
+      previewTitle: 'تبریک ویژه',
+      previewDescription: 'کارت تبریک شب یلدا',
+      title: 'تبریک ویژه',
+      salutation: 'با سلام و احترام',
+      paragraphs: [
+        'خانم شاهمرادی گرامی، شب یلدا را به شما تبریک عرض می‌کنم.',
+        'برای شما و خانوادهٔ محترمتان، شبی سرشار از آرامش و شادی آرزو دارم.',
+      ],
+      closing: 'با احترام',
     },
   },
 }];

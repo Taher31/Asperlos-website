@@ -12,7 +12,7 @@ import ruBody from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-400-n
 import '../../../styles/greeting.css';
 
 export function getStaticPaths() {
-  return greetings.flatMap(card => langPaths().map(({params, props}) => ({
+  return greetings.flatMap(card => langPaths().filter(({props}) => card.letters[props.lang]).map(({params, props}) => ({
     params: { ...params, occasion: card.slug },
     props: { ...props, card },
   })));
@@ -20,8 +20,10 @@ export function getStaticPaths() {
 
 interface Props { lang: Lang; card: Greeting }
 const { lang, card } = Astro.props;
-const letter = card.letters[lang];
+const letter = card.letters[lang]!;
 const ui = controls[lang];
+const description = letter.previewDescription ?? ui.open;
+const previewAlt = card.unbranded ? 'پاکت کارت تبریک شب یلدا' : ui.alt;
 const { art, colors } = card;
 const url = (l: Lang) => new URL(localizePath(l, `/greetings/${card.slug}/`), Astro.site);
 const fonts = {
@@ -40,32 +42,32 @@ const faces = Object.entries(fonts).map(([family, src]) =>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{letter.previewTitle}</title>
   <meta name="theme-color" content={colors.paper} />
-  <meta name="description" content={ui.open} />
-  <meta name="robots" content="noindex" />
+  <meta name="description" content={description} />
+  <meta name="robots" content="noindex, nofollow" />
   <link rel="canonical" href={url(lang)} />
-  {languages.map(l => <link rel="alternate" hreflang={l} href={url(l)} />)}
-  <link rel="alternate" hreflang="x-default" href={url('en')} />
+  {languages.filter(l => card.letters[l]).map(l => <link rel="alternate" hreflang={l} href={url(l)} />)}
+  {card.letters.en && <link rel="alternate" hreflang="x-default" href={url('en')} />}
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Asperlos" />
+  {!card.unbranded && <meta property="og:site_name" content="Asperlos" />}
   <meta property="og:locale" content={langMeta[lang].ogLocale} />
   <meta property="og:url" content={url(lang).href} />
   <meta property="og:title" content={letter.previewTitle} />
-  <meta property="og:description" content={ui.open} />
+  <meta property="og:description" content={description} />
   <meta property="og:image" content={new URL(card.preview, Astro.site).href} />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content={ui.alt} />
+  <meta property="og:image:alt" content={previewAlt} />
   <meta name="twitter:card" content="summary_large_image" />
   <style is:inline set:html={faces}></style>
 </head>
 <body style={Object.fromEntries(Object.entries(colors).map(([k,v]) => ['--'+k, v]))}>
-  <main data-occasion={card.slug}>
+  <main data-occasion={card.theme}>
     <div class="botanicals" aria-hidden="true">
       {[art.upper, art.lower].map(src =>
         <Image src={src} widths={[420, 650, 850]} sizes="(max-width: 640px) 60vw, 34vw" alt="" loading="eager" />
       )}
     </div>
-    {card.slug === 'yalda' && (
+    {card.theme === 'yalda' && (
       <div class="starlight" aria-hidden="true">
         {['upper', 'lower'].map(corner => (
           <div class={corner}><i></i><i></i><i></i><i></i><i></i></div>
@@ -75,9 +77,11 @@ const faces = Object.entries(fonts).map(([family, src]) =>
     <div class="scene">
       <div class="envelope">
         <div class="pocket" aria-hidden="true"></div>
-        <div class="flap" aria-hidden="true"><span lang="en">Asperlos</span></div>
+        <div class="flap" aria-hidden="true">
+          {card.unbranded ? <span class="personal-title">{letter.previewTitle}</span> : <span lang="en">Asperlos</span>}
+        </div>
         <button class="open" type="button" aria-controls="letter" aria-expanded="false">
-          <span class="seal" style={`--mark:url("${mark.src}")`}>
+          <span class="seal" style={card.unbranded ? undefined : `--mark:url("${mark.src}")`}>
             <img src={art.seal.src} alt="" width={art.seal.width} height={art.seal.height} />
           </span>
           <span class="hint">{ui.open}</span>
@@ -90,7 +94,7 @@ const faces = Object.entries(fonts).map(([family, src]) =>
         <h1 id="greeting" tabindex="-1">{letter.title}</h1>
         <p>{letter.salutation}</p>
         {letter.paragraphs.map(p => <p>{p}</p>)}
-        <p class="signature">{letter.closing}<br /><strong>{letter.signature}</strong></p>
+        <p class="signature">{letter.closing}{letter.signature && <><br /><strong>{letter.signature}</strong></>}</p>
       </article>
       <button type="button" class="music" data-play={ui.play} data-pause={ui.pause} data-retry={ui.retry}>
         <span aria-hidden="true"></span><span class="label">{ui.play}</span>
