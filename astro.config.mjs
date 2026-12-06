@@ -21,7 +21,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // BaseLayout emits hreflang using the translations available for each page.
-      filter: (page) => !page.includes('/inquiry/sent/'),
+      filter: (page) => !page.includes('/inquiry/sent/') && !page.includes('/greetings/'),
     }),
   ],
 });

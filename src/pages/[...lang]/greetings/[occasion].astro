@@ -1,0 +1,130 @@
+---
+import { Image } from 'astro:assets';
+import { langMeta, langPaths, languages, localizePath, type Lang } from '../../../i18n';
+import { controls, greetings, type Greeting } from '../../../data/greetings';
+import mark from '../../../assets/asperlos-logo-mark.webp';
+import latin from '@fontsource/cormorant-garamond/files/cormorant-garamond-latin-600-normal.woff2?url';
+import cyrillic from '@fontsource/cormorant-garamond/files/cormorant-garamond-cyrillic-600-normal.woff2?url';
+import persian from '@fontsource/markazi-text/files/markazi-text-arabic-500-normal.woff2?url';
+import faBody from '@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url';
+import enBody from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2?url';
+import ruBody from '@fontsource/ibm-plex-sans/files/ibm-plex-sans-cyrillic-400-normal.woff2?url';
+import '../../../styles/greeting.css';
+
+export function getStaticPaths() {
+  return greetings.flatMap(card => langPaths().map(({params, props}) => ({
+    params: { ...params, occasion: card.slug },
+    props: { ...props, card },
+  })));
+}
+
+interface Props { lang: Lang; card: Greeting }
+const { lang, card } = Astro.props;
+const letter = card.letters[lang];
+const ui = controls[lang];
+const { art, colors } = card;
+const url = (l: Lang) => new URL(localizePath(l, `/greetings/${card.slug}/`), Astro.site);
+const fonts = {
+  Brand: latin,
+  Display: { en: latin, ru: cyrillic, fa: persian }[lang],
+  Body: { en: enBody, ru: ruBody, fa: faBody }[lang],
+};
+const faces = Object.entries(fonts).map(([family, src]) =>
+  `@font-face{font-family:${family};src:url("${src}") format("woff2");font-display:swap}`
+).join('');
+---
+<!doctype html>
+<html lang={lang} dir={langMeta[lang].dir}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{letter.previewTitle}</title>
+  <meta name="theme-color" content={colors.paper} />
+  <meta name="description" content={ui.open} />
+  <meta name="robots" content="noindex" />
+  <link rel="canonical" href={url(lang)} />
+  {languages.map(l => <link rel="alternate" hreflang={l} href={url(l)} />)}
+  <link rel="alternate" hreflang="x-default" href={url('en')} />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Asperlos" />
+  <meta property="og:locale" content={langMeta[lang].ogLocale} />
+  <meta property="og:url" content={url(lang).href} />
+  <meta property="og:title" content={letter.previewTitle} />
+  <meta property="og:description" content={ui.open} />
+  <meta property="og:image" content={new URL(card.preview, Astro.site).href} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content={ui.alt} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style is:inline set:html={faces}></style>
+</head>
+<body style={Object.fromEntries(Object.entries(colors).map(([k,v]) => ['--'+k, v]))}>
+  <main>
+    <div class="botanicals" aria-hidden="true">
+      {[art.upper, art.lower].map(src =>
+        <Image src={src} widths={[420, 650, 850]} sizes="(max-width: 640px) 60vw, 34vw" alt="" loading="eager" />
+      )}
+    </div>
+    <div class="scene">
+      <div class="envelope">
+        <div class="pocket" aria-hidden="true"></div>
+        <div class="flap" aria-hidden="true"><span lang="en">Asperlos</span></div>
+        <button class="open" type="button" aria-controls="letter" aria-expanded="false">
+          <span class="seal" style={`--mark:url("${mark.src}")`}>
+            <img src={art.seal.src} alt="" width={art.seal.width} height={art.seal.height} />
+          </span>
+          <span class="hint">{ui.open}</span>
+        </button>
+      </div>
+      <article id="letter" aria-labelledby="greeting">
+        <div class="dawn" aria-hidden="true">
+          <img src={art.sun.src} width={art.sun.width} height={art.sun.height} alt="" />
+        </div>
+        <h1 id="greeting" tabindex="-1">{letter.title}</h1>
+        <p>{letter.salutation}</p>
+        {letter.paragraphs.map(p => <p>{p}</p>)}
+        <p class="signature">{letter.closing}<br /><strong>{letter.signature}</strong></p>
+      </article>
+      <button type="button" class="music" data-play={ui.play} data-pause={ui.pause} data-retry={ui.retry}>
+        <span aria-hidden="true"></span><span class="label">{ui.play}</span>
+      </button>
+      <audio preload="none" data-source={card.music}></audio>
+    </div>
+  </main>
+  <noscript><style is:inline>
+    .scene .envelope, .scene .music { display:none }
+    .scene #letter { visibility:visible; max-height:none }
+  </style></noscript>
+  <script>
+    const scene = document.querySelector('.scene')!;
+    const opener = scene.querySelector<HTMLButtonElement>('.open')!;
+    const music = scene.querySelector<HTMLButtonElement>('.music')!;
+    const audio = scene.querySelector('audio')!;
+    const label = music.querySelector('.label')!;
+    function syncMusic() {
+      const playing = !audio.paused && !audio.ended && !audio.error;
+      music.toggleAttribute('data-playing', playing);
+      label.textContent = music.dataset[audio.error ? 'retry' : playing ? 'pause' : 'play']!;
+    }
+    function play() {
+      if (!audio.src || audio.error) audio.src = audio.dataset.source!;
+      audio.play().catch(syncMusic);
+    }
+    for (const event of ['play', 'pause', 'ended', 'error']) audio.addEventListener(event, syncMusic);
+    music.addEventListener('click', () => {
+      if (audio.paused || audio.error || audio.ended) play();
+      else audio.pause();
+    });
+    opener.addEventListener('click', () => {
+      opener.setAttribute('aria-expanded', 'true');
+      opener.disabled = true;
+      scene.classList.add('opened');
+      scene.querySelector('h1')!.focus({ preventScroll: true });
+      // Keep play() in the touch/click handler so mobile browsers allow sound.
+      audio.volume = .6;
+      play();
+    }, { once: true });
+    window.addEventListener('pagehide', () => audio.pause());
+  </script>
+</body>
+</html>
