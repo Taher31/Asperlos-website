@@ -56,7 +56,7 @@ export class Meadow {
   readonly adult = new Gazelle(1);
   readonly fawn = new Gazelle(.8);
   readonly pair = [this.adult, this.fawn];
-  mode: 'run' | 'hover' | 'leap' = 'run';
+  mode: 'run' | 'hover' | 'flower' = 'run';
   flower = { x: 0, bloom: 0, bend: 0 };
   private target = 0;
   private pointerY = -90;
@@ -66,9 +66,6 @@ export class Meadow {
   private retreat = 0;
   private alert = 0;
   private cooldown = 0;
-  private fawnJumped = false;
-  private adultJumped = false;
-  private delay = 0;
 
   constructor(readonly width: number, private direction: number) {
     this.enter(-30);
@@ -86,13 +83,13 @@ export class Meadow {
 
   leave() {
     if (this.mode === 'run') return;
-    this.direction = this.mode === 'leap' ? this.side : Math.sign(this.adult.x - this.fawn.x) || this.side;
+    this.direction = Math.sign(this.adult.x - this.fawn.x) || this.side;
     this.mode = 'run';
     this.contact = this.retreat = this.alert = 0;
   }
 
   point(x: number, y: number, sudden: boolean) {
-    if (this.mode === 'leap') return;
+    if (this.mode === 'flower') return;
     const goal = clamp(x, 26, this.width - 26);
     if (sudden && this.cooldown <= 0) {
       this.retreat = Math.sign(this.fawn.x - x) || -this.fawn.facing;
@@ -111,14 +108,15 @@ export class Meadow {
     }
   }
 
-  click(x: number) {
-    this.mode = 'leap';
+  plant(x: number) {
+    this.mode = 'flower';
     this.target = clamp(x, 26, this.width - 26);
+    this.pointerY = -37 * this.fawn.size;
     const arrival = this.fawn.flight?.to ?? this.fawn.x;
     this.side = this.target > arrival ? 1 : -1;
-    if (this.target < 260) this.side = -1;
-    if (this.target > this.width - 260) this.side = 1;
-    this.fawnJumped = this.adultJumped = false;
+    if (this.target < 135) this.side = -1;
+    if (this.target > this.width - 135) this.side = 1;
+    this.flower = { x: this.target, bloom: .08, bend: 0 };
     this.retreat = this.alert = this.contact = this.still = 0;
   }
 
@@ -137,7 +135,7 @@ export class Meadow {
     }
   }
 
-  private hover(dt: number) {
+  private follow(dt: number) {
     const { fawn, adult, target, side } = this;
     // Keep the adult on its current side of the pair when there is room.
     const near = target - side * 230, opposite = target + side * 164;
@@ -162,27 +160,7 @@ export class Meadow {
     const stop = target - side * (75 + 16) * fawn.size;
     if (fawn.flight || (Math.abs(fawn.x-stop) >= 1 && !fawn.seek(stop, dt, true))) return false;
     fawn.facing = side;
-    return this.still > 1.28;
-  }
-
-  private leap(dt: number) {
-    const { fawn, adult, target, side } = this;
-    if (!this.fawnJumped && fawn.seek(target - side * 132, dt)) {
-      fawn.jump(target + side * 132, .7);
-      this.fawnJumped = true;
-      this.delay = .4;
-    }
-    if (!this.adultJumped) {
-      const start = target - side * (this.fawnJumped ? 165 : 264);
-      if (adult.seek(start, dt) && this.fawnJumped && this.delay <= 0) {
-        adult.jump(target + side * 165, .83);
-        this.adultJumped = true;
-      }
-    }
-    if (this.fawnJumped && !fawn.flight && (fawn.x-target)*side < 180)
-      fawn.jump(target + side * 342, .6, .78);
-    if (this.adultJumped && !adult.flight) this.leave();
-    this.delay -= dt;
+    return this.mode === 'flower' && this.flower.bloom === 1;
   }
 
   update(dt: number) {
@@ -195,10 +173,9 @@ export class Meadow {
     }
     let sniffing = false;
     if (this.mode === 'run') this.run();
-    else if (this.mode === 'leap') this.leap(dt);
-    else sniffing = this.hover(dt);
+    else sniffing = this.follow(dt);
 
-    const attentive = this.mode === 'hover';
+    const attentive = this.mode !== 'run';
     for (const a of this.pair) {
       const g = a.pose;
       const alarm = a === this.fawn && (this.alert > 0 || this.retreat !== 0);
@@ -211,15 +188,10 @@ export class Meadow {
       g.sniff = approach(g.sniff, sniffing && a === this.fawn ? 1 : 0, dt * (sniffing ? 1.8 : 5));
     }
 
-    const open = this.mode === 'leap' || (attentive && this.still >= 1);
     const flower = this.flower;
-    if (open && flower.x !== this.target) {
-      flower.x = this.target;
-      flower.bloom = flower.bend = 0;
-    }
-    flower.bloom = approach(flower.bloom, open ? 1 : 0, dt * 2.8);
+    flower.bloom = approach(flower.bloom, this.mode === 'flower' ? 1 : 0, dt * 2.8);
     if (sniffing && this.fawn.pose.sniff > .92) this.contact += dt;
     flower.bend = this.side * Math.sin(this.contact * 6) * Math.exp(-this.contact * 2);
-    if (this.contact > 1.65) this.leave();
+    if (this.contact > 1.65 || (this.mode === 'hover' && this.still > 3)) this.leave();
   }
 }

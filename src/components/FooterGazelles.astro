@@ -10,11 +10,19 @@
 <script>
   const track = document.querySelector<HTMLElement>('.gazelle-track');
   if (track) {
+    // Remember the latest tap while the drawing code is downloading.
+    let pending: number | undefined;
+    let plant: ((x: number) => void) | undefined;
+    track.addEventListener('click', event => {
+      if (plant) plant(event.offsetX);
+      else pending = event.offsetX;
+    });
     new IntersectionObserver(async ([entry], observer) => {
       if (!entry.isIntersecting) return;
       observer.disconnect();
       const { startGazelles } = await import('../scripts/footer-gazelles');
-      startGazelles(track);
+      plant = startGazelles(track);
+      if (pending !== undefined) plant?.(pending);
     }, { rootMargin: '400px' }).observe(track);
   }
 </script>
@@ -25,18 +33,14 @@
     position: relative;
     height: var(--height);
     margin-top: -24px;
-    pointer-events: none;
+    cursor: pointer;
     scroll-margin-top: 20vh;
   }
   /* The inquiry form ends on navy. Leave the full height of cream above the footer. */
   :global(body:has(#inquiry)) .gazelle-track { margin-top: 0; }
-  .run { height: 100%; position: relative; overflow: hidden; }
+  .run { height: 100%; position: relative; overflow: hidden; pointer-events: none; }
   canvas { position: absolute; left: 0; bottom: 0; height: 100%; width: auto; }
   canvas:nth-child(2) { height: 80%; }
   canvas.flower { height: 40%; }
-  @media (prefers-reduced-motion: no-preference) {
-    .gazelle-track { pointer-events: auto; cursor: pointer; }
-    .run { pointer-events: none; }
-  }
   @media print, (forced-colors: active) { .gazelle-track { display: none; } }
 </style>

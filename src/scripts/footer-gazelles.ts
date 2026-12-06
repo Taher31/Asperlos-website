@@ -12,6 +12,7 @@ export function startGazelles(track: HTMLElement) {
   let scene: Meadow;
   let unit = 0, frame = 0, last = 0;
   let visible = false;
+  let pending: number | undefined;
   let previous: { x: number; y: number; time: number } | undefined;
 
   function paint() {
@@ -26,7 +27,7 @@ export function startGazelles(track: HTMLElement) {
     });
     const {canvas, context} = layers[2];
     const {x, bloom, bend} = scene.flower;
-    if (reduced.matches || !bloom) {
+    if (!bloom) {
       if (!canvas.hidden) {
         canvas.hidden = true;
         drawFlower(context, 0, 0);
@@ -49,7 +50,18 @@ export function startGazelles(track: HTMLElement) {
 
   function resetPointer() {
     previous = undefined;
-    scene?.leave();
+    if (scene?.mode === 'hover') scene.leave();
+  }
+
+  function plant(x: number) {
+    if (!unit || !visible) {
+      pending = x;
+      return;
+    }
+    pending = undefined;
+    scene.plant(x / unit);
+    if (reduced.matches) scene.flower.bloom = 1;
+    paint();
   }
 
   function sync() {
@@ -57,7 +69,8 @@ export function startGazelles(track: HTMLElement) {
     last = 0;
     if (!visible || document.hidden || !unit || reduced.matches) resetPointer();
     if (!visible || document.hidden || !unit) return;
-    paint();
+    if (pending !== undefined) plant(pending);
+    else paint();
     if (!reduced.matches) frame = requestAnimationFrame(tick);
   }
 
@@ -85,8 +98,14 @@ export function startGazelles(track: HTMLElement) {
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     sync();
-  }, { rootMargin: '-68px 0px -64px' }).observe(track);
-  reduced.addEventListener('change', sync);
+  }).observe(track);
+  reduced.addEventListener('change', () => {
+    if (scene) {
+      scene.leave();
+      scene.flower.bloom = 0;
+    }
+    sync();
+  });
   document.addEventListener('visibilitychange', sync);
   window.addEventListener('blur', resetPointer);
 
@@ -108,8 +127,5 @@ export function startGazelles(track: HTMLElement) {
   track.addEventListener('pointerleave', event => {
     if (event.pointerType === 'mouse') resetPointer();
   });
-  // Native clicks include taps, but exclude touch gestures used to scroll.
-  track.addEventListener('click', event => {
-    if (visible && unit && !reduced.matches) scene.click(event.offsetX / unit);
-  });
+  return plant;
 }
