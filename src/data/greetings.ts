@@ -26,7 +26,7 @@ export interface Greeting {
 // Each entry generates a separate, shareable page per language.
 export const greetings: Greeting[] = [{
   slug: 'yalda',
-  music: '/audio/yalda-santur.mp3',
+  music: '/audio/yalda-bikalam.mp3',
   preview: '/greetings/yalda-envelope.jpg',
   colors: { paper: '#f6f0e3', navy: '#08275a', accent: '#961e36', gold: '#b18a40' },
   art: { upper: branch, lower: fruit, seal: wax, sun },

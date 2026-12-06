@@ -59,12 +59,19 @@ const faces = Object.entries(fonts).map(([family, src]) =>
   <style is:inline set:html={faces}></style>
 </head>
 <body style={Object.fromEntries(Object.entries(colors).map(([k,v]) => ['--'+k, v]))}>
-  <main>
+  <main data-occasion={card.slug}>
     <div class="botanicals" aria-hidden="true">
       {[art.upper, art.lower].map(src =>
         <Image src={src} widths={[420, 650, 850]} sizes="(max-width: 640px) 60vw, 34vw" alt="" loading="eager" />
       )}
     </div>
+    {card.slug === 'yalda' && (
+      <div class="starlight" aria-hidden="true">
+        {['upper', 'lower'].map(corner => (
+          <div class={corner}><i></i><i></i><i></i><i></i><i></i></div>
+        ))}
+      </div>
+    )}
     <div class="scene">
       <div class="envelope">
         <div class="pocket" aria-hidden="true"></div>

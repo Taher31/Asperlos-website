@@ -32,6 +32,52 @@ img { display: block; width: 100%; height: auto; }
 .botanicals img { position: absolute; width: min(37vw, 67svh, 630px); }
 .botanicals img:first-child { top: -1%; left: -1%; }
 .botanicals img:last-child { bottom: -1%; right: -1%; }
+.starlight { position: absolute; inset: 0; pointer-events: none; }
+.starlight > div { position: absolute; width: min(31vw, 430px); height: min(40svh, 320px); }
+.starlight .upper { top: 3%; right: 3%; }
+.starlight .lower { bottom: 3%; left: 3%; transform: rotate(180deg); --offset: -2.4s; }
+.starlight i {
+  position: absolute;
+  width: clamp(12px, 1.55vw, 24px);
+  aspect-ratio: 3 / 4;
+  opacity: .68;
+  background: linear-gradient(120deg, var(--gold) 42%, #e4bb62 51%, var(--gold) 60%);
+  clip-path: polygon(50% 0,58% 40%,66% 45%,100% 50%,66% 55%,58% 60%,50% 100%,42% 60%,34% 55%,0 50%,34% 45%,42% 40%);
+}
+.starlight i:nth-child(1) { top: 12%; left: 14%; --delay: -2s; }
+.starlight i:nth-child(2) { top: 32%; left: 55%; --delay: -.3s; }
+.starlight i:nth-child(3) { top: 23%; left: 68%; --delay: -4s; width: 9px; }
+.starlight i:nth-child(4) { top: 76%; left: 79%; --delay: -3s; width: 11px; }
+.starlight i:nth-child(5) { top: 55%; left: 36%; --delay: -5s; width: 6px; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-occasion="yalda"] .botanicals img:first-child {
+    transform-origin: 3% 3%;
+    animation: branch 9s ease-in-out -2s infinite alternate;
+  }
+  [data-occasion="yalda"] .botanicals img:last-child {
+    transform-origin: 87% 89%;
+    animation: leaves 7s ease-in-out -4s infinite alternate;
+  }
+  .starlight i {
+    animation: glint 6s ease-in-out infinite;
+    animation-delay: calc(var(--delay) + var(--offset, 0s));
+  }
+  main:has(.opened .music:not([data-playing])) :is(.botanicals img, .starlight i) {
+    animation-play-state: paused;
+  }
+  @keyframes branch {
+    from { transform: rotate(-1deg); }
+    to { transform: rotate(3.5deg); }
+  }
+  @keyframes leaves {
+    from { transform: rotate(1.1deg); }
+    to { transform: rotate(-1.5deg); }
+  }
+  @keyframes glint {
+    0%, 100% { opacity: .18; transform: translateY(6px) scale(.53) rotate(-14deg); }
+    48% { opacity: .95; transform: translateY(-7px) scale(1) rotate(6deg); }
+  }
+}
 .scene { position: relative; width: min(90%, 590px); }
 .envelope {
   position: absolute;
@@ -220,6 +266,7 @@ strong:lang(fa) { font-size: 1.8rem; }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @media (max-width: 640px) {
   .botanicals img { width: min(68vw, 36svh); }
+  .starlight > div { height: 22svh; }
   .scene { width: 94%; }
   .envelope { width: min(94%, 94svh); }
   .opened .envelope { width: 100%; }
